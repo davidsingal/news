@@ -44,3 +44,7 @@ Las nuevas se añaden al final. Si una deja de valer, se marca como sustituida e
 | Sport, The Guardian | Rechazan la petición (403) |
 | Nauta360, El Resurgir de Madrid | No responden |
 | Port de Tarragona, Masmar | No se encontró un feed válido |
+
+## 10. Despliegue con la integración de Vercel, sin GitHub Actions
+
+**2026-12-18.** Vercel construye y publica al recibir cada cambio del repositorio. Evita mantener flujos de CI y guardar credenciales de Vercel en GitHub. A cambio, los tests no se ejecutan solos: hay que pasar `pnpm test` y `pnpm typecheck` antes de subir cambios.

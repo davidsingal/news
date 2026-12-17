@@ -60,6 +60,11 @@ Para las 10 destacadas, la puntuación se calcula en relación con la mejor noti
 - Una fuente que falla o tarda más de 6 segundos se omite, y el pie de página la nombra.
 - Si fallan todas, se sigue sirviendo la última versión buena.
 
+## Publicación
+
+- `main` se publica en producción y cada rama subida a GitHub recibe una URL de prueba.
+- Lo hace la integración de Vercel con GitHub. No hay GitHub Actions.
+
 ## Privacidad
 
 - La web pide a los buscadores que no la indexen, pero cualquiera con la dirección puede verla.
@@ -68,5 +73,5 @@ Para las 10 destacadas, la puntuación se calcula en relación con la mejor noti
 
 ## Sin hacer todavía
 
-- Publicar en news.davidsingal.com.
+- Apuntar el DNS de news.davidsingal.com (Gandi) a Vercel.
 - Resúmenes con IA, búsqueda, guardar o marcar como leído, avisos y tiempo o estado de la mar.
