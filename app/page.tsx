@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { PageFooter } from "../components/page-footer.tsx";
+import { SignalFlag } from "../components/signal-flag.tsx";
+import { Story } from "../components/story.tsx";
+import { getFrontPage } from "../lib/news.ts";
+
+// Keep in sync with FEED_REVALIDATE_SECONDS: Next.js needs a literal here.
+export const revalidate = 900;
+
+const STORIES_PER_SECTION = 4;
+
+export default async function FrontPage() {
+  const { highlights, sections, failedSources } = await getFrontPage();
+  return (
+    <>
+      <h1 className="visually-hidden">Noticias destacadas</h1>
+      {highlights.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
+      <ol className="highlights">
+        {highlights.map((article, index) => (
+          <li key={article.url}>
+            <Story article={article} variant={index === 0 ? "lead" : "card"} showSection />
+          </li>
+        ))}
+      </ol>
+      <div className="sections">
+        {sections
+          .filter(({ articles }) => articles.length > 0)
+          .map(({ section, articles }) => (
+            <section key={section.id} aria-labelledby={section.id}>
+              <h2 id={section.id}>
+                <Link href={`/seccion/${section.id}`}>
+                  <SignalFlag section={section.id} />
+                  {section.title}
+                </Link>
+              </h2>
+              <ul>
+                {articles.slice(0, STORIES_PER_SECTION).map((article) => (
+                  <li key={article.url}>
+                    <Story article={article} variant="row" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+      </div>
+      <PageFooter failedSources={failedSources} />
+    </>
+  );
+}

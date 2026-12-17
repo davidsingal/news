@@ -1,0 +1,46 @@
+# Decisiones
+
+Las nuevas se añaden al final. Si una deja de valer, se marca como sustituida en lugar de borrarla.
+
+## 1. RSS en lugar de scraping o una API de noticias
+
+**2026-12-18.** Los feeds son públicos, gratuitos, estables y traen el enlace original. Las API de noticias cuestan dinero y apenas cubren prensa local. A cambio, dependemos de lo que cada medio incluya en su feed.
+
+## 2. Google News solo para Venturada
+
+**2026-12-18.** Sus enlaces pasan por Google en lugar de ir directos al medio, así que se prefieren feeds propios. Venturada es la excepción porque pocos medios publican sobre el municipio. Se descartan los anuncios inmobiliarios, las páginas del tiempo y los resultados electorales que devuelve la búsqueda.
+
+## 3. Next.js con páginas cacheadas y sin base de datos
+
+**2026-12-18.** No hay nada que guardar: la portada se deduce de los feeds. Next.js la regenera cada 15 minutos (ISR) y las visitas reciben HTML ya hecho. Se usa el modelo de caché clásico y no Cache Components, porque toda la página caduca a la vez. Habrá que añadir almacenamiento si se quiere historial, favoritos o leídos.
+
+## 4. «Hasta 10 destacadas» es un límite para toda la portada
+
+**2026-12-18.** La petición admitía 10 en total o 10 por tema. Se eligió 10 en total, con todas las secciones representadas, y 10 en la página de cada sección.
+
+## 5. Ranking con reglas, sin IA
+
+**2026-12-18.** Es gratuito, inmediato y se puede explicar por qué sale cada noticia. Las historias repetidas se detectan comparando palabras del titular, por lo que no se unen entre idiomas distintos y alguna puede escaparse. Es el primer candidato a mejorar con IA.
+
+## 6. Toda la personalización en un archivo
+
+**2026-12-18.** `lib/sections.ts` contiene secciones, fuentes, pesos y palabras clave. Es suficiente para un solo usuario y evita construir un panel de administración.
+
+## 7. Fotos enlazadas al medio
+
+**2026-12-18.** No se copian ni se optimizan, lo que evita costes y republicar material ajeno. Si una foto no carga, desaparece. Se envían sin `Referer`.
+
+## 8. Sin indexar en buscadores
+
+**2026-12-18.** Es una herramienta personal con titulares de terceros. No lleva contraseña; se puede añadir más adelante.
+
+## 9. Fuentes descartadas
+
+**2026-12-18.** Comprobadas a mano ese día:
+
+| Fuente | Motivo |
+| --- | --- |
+| Marca, RTVE, Náutica y Yates | El feed responde, pero tiene noticias viejas |
+| Sport, The Guardian | Rechazan la petición (403) |
+| Nauta360, El Resurgir de Madrid | No responden |
+| Port de Tarragona, Masmar | No se encontró un feed válido |

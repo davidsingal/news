@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { mergeStories, pickHighlights, toArticles } from "../lib/rank.ts";
+import { SECTIONS } from "../lib/sections.ts";
+import type { Article, RawItem, Section, SectionId } from "../lib/types.ts";
+
+const NOW = Date.UTC(2026, 11, 17, 12);
+const HOUR = 3_600_000;
+
+const section: Section = {
+  id: "venturada",
+  title: "",
+  description: "",
+  halfLifeHours: 10,
+  maxAgeHours: 48,
+  keywords: /venturada/i,
+  exclude: /fotocasa/i,
+  sources: [],
+};
+const item = (title: string, hours = 1): RawItem => ({
+  title,
+  url: `https://example.com/${encodeURIComponent(title)}`,
+  publishedAt: NOW - hours * HOUR,
+});
+const article = (title: string, score: number, id: SectionId = "nacional", source = "A"): Article => ({
+  title,
+  url: `https://${source}.example/${encodeURIComponent(title)}`,
+  source,
+  viaGoogleNews: false,
+  lang: "es",
+  section: id,
+  publishedAt: NOW,
+  score,
+  alsoIn: [],
+});
+
+describe("toArticles", () => {
+  const source = { name: "S", url: "https://example.com" };
+
+  it("drops old, far-future and excluded items", () => {
+    const items = [item("old", 49), item("future", -5), item("Terreno - Fotocasa"), item("ok")];
+    expect(toArticles(items, source, section, NOW).map((a) => a.title)).toEqual(["ok"]);
+  });
+
+  it("filters by keyword only when the source asks for it", () => {
+    const items = [item("Otra cosa"), item("Venturada en fiestas")];
+    expect(toArticles(items, source, section, NOW)).toHaveLength(2);
+    expect(toArticles(items, { ...source, onlyKeywords: true }, section, NOW)).toHaveLength(1);
+  });
+
+  it("credits the real publisher of aggregated items", () => {
+    const [result] = toArticles(
+      [{ ...item("Titular - La Voz"), publisher: "La Voz" }],
+      { ...source, aggregator: true },
+      section,
+      NOW,
+    );
+    expect(result).toMatchObject({ title: "Titular", source: "La Voz", viaGoogleNews: true });
+  });
+});
+
+describe("mergeStories", () => {
+  it("merges the same story and links every publisher", () => {
+    const [lead, ...rest] = mergeStories([
+      article("Muere un militar tras volcar un vehículo en Valladolid", 1, "nacional", "A"),
+      article("Un militar muere al volcar su vehículo en unas maniobras en Valladolid", 0.8, "nacional", "B"),
+    ]);
+    expect(rest).toHaveLength(0);
+    expect(lead?.source).toBe("A");
+    expect(lead?.alsoIn.map((other) => other.name)).toEqual(["B"]);
+    expect(lead?.score).toBeGreaterThan(1);
+  });
+
+  it("keeps different stories apart", () => {
+    const stories = [article("El Congreso aprueba los presupuestos", 1), article("El Congreso debate la vivienda", 1)];
+    expect(mergeStories(stories)).toHaveLength(2);
+  });
+});
+
+describe("pickHighlights", () => {
+  const words = ["alfa", "bravo", "charlie", "delta", "eco", "foxtrot", "golf", "hotel", "india", "julieta"];
+  const full = SECTIONS.map(({ id }) => words.map((word, i) => article(`${id} ${word} noticia`, 1 - i * 0.05, id)));
+
+  it("returns at most 10, covering every section with 2 at most", () => {
+    const picked = pickHighlights(full);
+    expect(picked).toHaveLength(10);
+    const counts = Map.groupBy(picked, (a) => a.section);
+    expect(counts.size).toBe(SECTIONS.length);
+    expect(Math.max(...[...counts.values()].map((group) => group.length))).toBe(2);
+  });
+
+  it("opens with the story most publishers carry", () => {
+    const big = { ...article("Gran noticia nacional", 0.5), alsoIn: [1, 2, 3].map((n) => ({ name: `${n}`, url: "" })) };
+    expect(pickHighlights([[article("Agenda local", 2, "venturada")], [big]])[0]?.title).toBe(big.title);
+  });
+
+  it("copes with empty sections", () => {
+    expect(pickHighlights([[], []])).toEqual([]);
+  });
+});
