@@ -26,7 +26,7 @@ Cada sección se identifica con una bandera del Código Internacional de Señale
 | España | `nacional` | N | 2 días | |
 | Internacional | `internacional` | I | 2 días | |
 | Fútbol | `futbol` | F | 2 días | |
-| Náutica | `nautica` | M (mar) | 14 días | Mediterráneo, amarres, normativa, seguridad |
+| Náutica | `nautica` | M (mar) | 14 días | Seguridad, amarres, normativa, mantenimiento, Mediterráneo |
 | Tecnología | `tecnologia` | E | 3 días | |
 | Programación | `programacion` | P | 10 días | TypeScript, Node, React, Next.js, Vite, Docker |
 
@@ -76,7 +76,7 @@ peso de la fuente × frescura × posición × temas × cobertura
 | España | | Opinión ×0,6 · Deporte ×0,2 |
 | Internacional | | Famosos y virales ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
-| Náutica | Útil a bordo ×1,5 | Regatas ×0,75 |
+| Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 |
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 

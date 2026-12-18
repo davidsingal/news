@@ -201,25 +201,58 @@ export const SECTIONS: Section[] = [
   {
     id: "nautica",
     title: "Náutica",
-    description: "Vela, puertos y vida a bordo",
+    description: "Seguridad, puertos, mantenimiento y vida a bordo",
     halfLifeHours: 60,
     maxAgeHours: 24 * 14,
+    exclude: /felices fiestas|feliz navidad|cookie policy|privacy policy/i,
     topics: [
       {
-        label: "útil a bordo",
+        label: "seguridad y avisos",
         match: words(
-          "mediterráne*|tarragona|catalunya|cataluña|baleares|amarre*|fondeo*|boyas|salvamento|normativa|titulaciones|itb|seguridad|temporal|safety|weather|maintenance|anchor*|seamanship|how to",
+          "temporal|aviso rojo|aviso naranja|aviso amarillo|olas|oleaje|salvamento|rescat*|rescue*|seguridad|safety|naufrag*|hundi*|vía de agua|calado|dragado|orca*|línea de vida|gale|storm|weather",
+        ),
+        factor: 1.6,
+      },
+      {
+        label: "normativa y amarres",
+        match: words(
+          "normativa|real decreto|titulación|titulaciones|itb|matriculación|seguro|bandera|baliza*|amarre*|fondeo*|boyas|puerto deportivo|puertos deportivos|marina|marinas|posidonia",
         ),
         factor: 1.5,
       },
-      { label: "regatas", match: words("regata*|race|championship*|mundial|ilca|preview|week|trofeo"), factor: 0.75 },
+      {
+        label: "mantenimiento y maniobra",
+        match: words(
+          "mantenimiento|repar*|motor fueraborda|antifouling|osmosis|batería*|fabricar|maniobra*|bricolaje|cómo|how to|replacing|repair*|fix|maintenance|anchor|anchoring|anchorage|engine|diy|refit",
+        ),
+        factor: 1.4,
+      },
+      {
+        label: "Mediterráneo",
+        match: words("mediterráne*|mediterranean|tarragona|catalunya|cataluña|baleares|balears|mallorca|menorca|ibiza|formentera|costa daurada|costa brava"),
+        factor: 1.4,
+      },
+      { label: "crucero en familia", match: words("en familia|familiar*|niños|family|families|kids|children|travesía"), factor: 1.4 },
+      {
+        label: "regatas",
+        match: words(
+          "regata*|race|races|racing|racer|championship*|campeon*|mundial|europeo|ilca*|j/70|snipe|optimist|trofeo|copa|cup|series|sorteo|preview|federación|the ocean race|golden globe",
+        ),
+        factor: 0.5,
+      },
+      { label: "sector", match: words("metstrade|empresas|astillero*|facturación|presidir*|presidente|boat of the year|superyacht*|biggest"), factor: 0.6 },
     ],
     sources: [
       { name: "Gaceta Náutica", url: "https://www.gacetanautica.es/rss", weight: 1.1 },
+      { name: "Navegar", url: "https://www.navegar.net/feed/", weight: 1.1 },
       { name: "Panorama Náutico", url: "https://www.panoramanautico.com/feed", weight: 1.1 },
-      { name: "Yachting World", url: "https://www.yachtingworld.com/feed", lang: "en" },
+      { name: "Náutica Digital", url: "https://www.nauticadigital.com/feed/" },
+      { name: "Navegantes Oceánicos", url: "https://navegantesoceanicos.com/feed/", weight: 1.1 },
+      { name: "ANEN", url: "https://www.anen.es/feed/", weight: 0.9 },
+      { name: "Practical Boat Owner", url: "https://www.pbo.co.uk/feed", lang: "en" },
       { name: "Yachting Monthly", url: "https://www.yachtingmonthly.com/feed", lang: "en", weight: 0.9 },
-      { name: "Sail-World", url: "https://www.sail-world.com/rss/", lang: "en", weight: 0.8 },
+      { name: "Yachting World", url: "https://www.yachtingworld.com/feed", lang: "en", weight: 0.9 },
+      { name: "Sail-World", url: "https://www.sail-world.com/rss/", lang: "en", weight: 0.5 },
     ],
   },
   {

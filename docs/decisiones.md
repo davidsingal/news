@@ -114,3 +114,19 @@ Es una caché, no un almacén: Vercel puede borrar copias antes de 24 horas, y p
 **2026-12-18.** El feed de hnrss.org, un servicio de terceros, fallaba a menudo. Primero se probó la API de búsqueda de Algolia: en local respondía en 0,4 segundos, pero desde Vercel tardaba unos 7 y superaba el límite. La API oficial responde desde Vercel en menos de 0,1 segundos.
 
 Se toman las 40 primeras de su lista de mejores historias y se descartan las de menos de 150 puntos. Son 41 peticiones pequeñas, porque la API entrega cada historia por separado.
+
+## 20. Náutica útil para quien tiene barco
+
+**2026-12-19.** La sección dependía de Gaceta Náutica, que a veces rechaza a Vercel, y el resto eran sobre todo regatas lejanas. Se añaden Navegar, Náutica Digital, Navegantes Oceánicos y ANEN en español, y Practical Boat Owner para mantenimiento. Sail-World se queda con la mitad de peso.
+
+Revisadas y descartadas:
+
+| Fuente | Motivo |
+| --- | --- |
+| TopBarcos, Cosas de Barcos, Nautal | Rechazan la petición (403) |
+| Salvamento Marítimo, Fondear, La Taberna del Puerto | No se encontró un feed |
+| RFEV | Su web daba error |
+| Orca Ibérica | El feed no se actualiza desde 2024 |
+| Cruising World, SAIL, Noonsite | Centradas en Estados Unidos o con un feed poco útil |
+
+Los feeds españoles casi nunca incluyen foto, así que sus noticias salen sin imagen.

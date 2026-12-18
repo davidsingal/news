@@ -122,6 +122,14 @@ it("matches section topics as whole words with accents", () => {
   expect(labels("Maniobras")).toEqual([]);
 });
 
+it("tells useful nautical news from distant regattas", () => {
+  const { topics } = SECTIONS.find(({ id }) => id === "nautica")!;
+  const labels = (title: string) => topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
+  expect(labels("Puerto de Maó: dragado tras hallar menos calado")).toEqual(["seguridad y avisos"]);
+  expect(labels("How to anchor safely in a gale")).toEqual(["seguridad y avisos", "mantenimiento y maniobra"]);
+  expect(labels("J/70 Winter Series in Turkiye")).toEqual(["regatas"]);
+});
+
 it("recognises what matters for a weekend on the boat", () => {
   const { topics } = SECTIONS.find(({ id }) => id === "tarragona")!;
   const labels = (title: string) => topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
