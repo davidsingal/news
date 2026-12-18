@@ -232,6 +232,18 @@ export const SECTIONS: Section[] = [
         match: words("mediterráne*|mediterranean|tarragona|catalunya|cataluña|baleares|balears|mallorca|menorca|ibiza|formentera|costa daurada|costa brava"),
         factor: 1.4,
       },
+      {
+        label: "velero pequeño",
+        match: words(
+          "velero*|jarcia*|aparejo|génova|foque|spinnaker|mástil|orza|timón|trimar|fueraborda|eslora|sailboat*|small boat*|pocket cruiser*|rigging|mast|keel|rudder|sails|sail trim|outboard*|bowsprit|dinghy",
+        ),
+        factor: 1.4,
+      },
+      {
+        label: "motor y grandes yates",
+        match: words("superyacht*|superyate*|megayate*|yates de lujo|motor yacht*|motorboat*|lancha*|moto de agua|motos de agua|powerboat*"),
+        factor: 0.4,
+      },
       { label: "crucero en familia", match: words("en familia|familiar*|niños|family|families|kids|children|travesía"), factor: 1.4 },
       {
         label: "regatas",
@@ -240,7 +252,7 @@ export const SECTIONS: Section[] = [
         ),
         factor: 0.5,
       },
-      { label: "sector", match: words("metstrade|empresas|astillero*|facturación|presidir*|presidente|boat of the year|superyacht*|biggest"), factor: 0.6 },
+      { label: "sector", match: words("metstrade|empresas|astillero*|facturación|presidir*|presidente|boat of the year|biggest"), factor: 0.6 },
     ],
     sources: [
       { name: "Gaceta Náutica", url: "https://www.gacetanautica.es/rss", weight: 1.1 },

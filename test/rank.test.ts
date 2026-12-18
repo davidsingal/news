@@ -127,6 +127,7 @@ it("tells useful nautical news from distant regattas", () => {
   const labels = (title: string) => topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
   expect(labels("Puerto de Maó: dragado tras hallar menos calado")).toEqual(["seguridad y avisos"]);
   expect(labels("How to anchor safely in a gale")).toEqual(["seguridad y avisos", "mantenimiento y maniobra"]);
+  expect(labels("No bowsprit? How to fly an asymmetric spinnaker")).toEqual(["mantenimiento y maniobra", "velero pequeño"]);
   expect(labels("J/70 Winter Series in Turkiye")).toEqual(["regatas"]);
 });
 

@@ -76,7 +76,7 @@ peso de la fuente × frescura × posición × temas × cobertura
 | España | | Opinión ×0,6 · Deporte ×0,2 |
 | Internacional | | Famosos y virales ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
-| Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 |
+| Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Velero pequeño ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 · Motor y grandes yates ×0,4 |
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 
@@ -108,4 +108,5 @@ Para las 16 destacadas, la puntuación se calcula en relación con la mejor noti
 
 ## Sin hacer todavía
 
+- Noticias de Salvamento Marítimo: no publica un feed, hay que buscar otra vía.
 - Resúmenes con IA, búsqueda, guardar o marcar como leído y notificaciones.
