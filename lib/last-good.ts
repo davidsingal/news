@@ -1,6 +1,9 @@
 import { getCache } from "@vercel/functions";
 import type { RawItem, Source } from "./types.ts";
 
+// The default of 500 ms loses copies while a build saves all of them at once.
+process.env.RUNTIME_CACHE_TIMEOUT ??= "3000";
+
 const TTL_SECONDS = 24 * 3600;
 /** Saving on every refresh would be wasteful: a copy half an hour older is just as useful. */
 const SAVE_EVERY_MS = 30 * 60_000;

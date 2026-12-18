@@ -109,6 +109,8 @@ Los avisos no van dentro de la página cacheada, como las noticias, sino que el 
 
 Es una caché, no un almacén: Vercel puede borrar copias antes de 24 horas, y producción y pruebas no las comparten. Los avisos de AEMET quedan fuera a propósito, porque un aviso antiguo es peor que reconocer que no se ha podido consultar.
 
-## 19. Hacker News por su API de búsqueda
+## 19. Hacker News por su API oficial
 
-**2026-12-18.** El feed de hnrss.org, un servicio de terceros, fallaba a menudo. Se usa la API pública de Algolia para Hacker News: historias con 150 puntos o más de las últimas 72 horas, primero las más votadas.
+**2026-12-18.** El feed de hnrss.org, un servicio de terceros, fallaba a menudo. Primero se probó la API de búsqueda de Algolia: en local respondía en 0,4 segundos, pero desde Vercel tardaba unos 7 y superaba el límite. La API oficial responde desde Vercel en menos de 0,1 segundos.
+
+Se toman las 40 primeras de su lista de mejores historias y se descartan las de menos de 150 puntos. Son 41 peticiones pequeñas, porque la API entrega cada historia por separado.

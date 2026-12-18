@@ -21,7 +21,7 @@ export interface Source {
   onlyKeywords?: boolean;
   /** Google News search feed: the real publisher comes in <source>. */
   aggregator?: boolean;
-  /** Read through the search API instead of a feed. */
+  /** Read through the official Hacker News API instead of a feed. */
   hackerNews?: boolean;
   /** Town hall feed: its notices are never merged with those of another town. */
   official?: boolean;

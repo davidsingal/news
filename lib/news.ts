@@ -1,4 +1,4 @@
-import { hackerNewsUrl, parseHackerNews } from "./hacker-news.ts";
+import { fetchHackerNews } from "./hacker-news.ts";
 import { withLastGood } from "./last-good.ts";
 import { parseFeed } from "./parse.ts";
 import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
@@ -8,8 +8,8 @@ import type { Article, RawItem, Section, Source } from "./types.ts";
 export const FEED_REVALIDATE_SECONDS = 900;
 const FEED_TIMEOUT_MS = 6_000;
 
-export async function fetchFeed(source: Source): Promise<RawItem[]> {
-  const response = await fetch(source.hackerNews ? hackerNewsUrl(Date.now()) : source.url, {
+async function request(url: string): Promise<Response> {
+  const response = await fetch(url, {
     headers: {
       "User-Agent": "Mozilla/5.0 (compatible; PersonalNewsReader/1.0)",
       Accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8",
@@ -18,8 +18,12 @@ export async function fetchFeed(source: Source): Promise<RawItem[]> {
     next: { revalidate: FEED_REVALIDATE_SECONDS },
   } as RequestInit);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const body = await response.text();
-  return source.hackerNews ? parseHackerNews(body) : parseFeed(body, source.url);
+  return response;
+}
+
+export async function fetchFeed(source: Source): Promise<RawItem[]> {
+  if (source.hackerNews) return fetchHackerNews(async (url) => (await request(url)).json());
+  return parseFeed(await (await request(source.url)).text(), source.url);
 }
 
 export interface SectionNews {
