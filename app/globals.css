@@ -317,7 +317,6 @@ main {
   font-weight: 750;
 }
 
-.forecast .weekend th,
 .forecast tbody th,
 .forecast thead th:first-child {
   padding-left: 0.6rem;
