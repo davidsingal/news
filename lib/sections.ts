@@ -189,7 +189,6 @@ export const SECTIONS: Section[] = [
     description: "Liga, Europa y selección",
     halfLifeHours: 10,
     maxAgeHours: 48,
-    maxPerSource: 4,
     topics: [
       { label: "directos y relleno", match: words("en directo|en vivo|en imágenes|comida de navidad|dónde ver|horario*|alineaciones"), factor: 0.4 },
     ],
@@ -263,7 +262,7 @@ export const SECTIONS: Section[] = [
     ],
     exclude: /\b(alpha|beta|nightly|canary|release candidate)\b|-rc\.?\d/i,
     sources: [
-      { name: "Hacker News", url: "https://hnrss.org/frontpage?points=150", lang: "en", excerpt: false },
+      { name: "Hacker News", url: "https://news.ycombinator.com/", lang: "en", hackerNews: true },
       { name: "InfoQ", url: "https://feed.infoq.com/", lang: "en" },
       { name: "GitHub Blog", url: "https://github.blog/feed/", lang: "en" },
       { name: "Lobsters", url: "https://lobste.rs/rss", lang: "en", weight: 0.8, excerpt: false },

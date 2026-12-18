@@ -80,7 +80,7 @@ peso de la fuente × frescura × posición × temas × cobertura
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 
-**Reparto entre fuentes**: cada una coloca como máximo 3 noticias antes de dar paso a las demás (2 en Venturada, 4 en Fútbol, 5 en Tarragona). Las que exceden el límite pasan al final, no se pierden.
+**Reparto entre fuentes**: cada una coloca como máximo 4 noticias antes de dar paso a las demás (2 en Venturada, 5 en Tarragona). Las que exceden el límite pasan al final, no se pierden.
 
 Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
@@ -91,7 +91,8 @@ Para las 16 destacadas, la puntuación se calcula en relación con la mejor noti
 ## Actualización y fallos
 
 - Las páginas se regeneran como mucho cada 15 minutos, cuando alguien las visita. Tras un rato sin visitas, la primera puede mostrar la versión anterior mientras se genera la nueva.
-- Una fuente que falla o tarda más de 6 segundos se omite, y el pie de página la nombra.
+- Una fuente falla si da error o tarda más de 6 segundos. Entonces se usa su última respuesta buena, guardada hasta 24 horas, y el pie de página lo indica.
+- Si no hay copia guardada, la fuente se omite y el pie también la nombra. La antigüedad máxima de cada sección se aplica igual a las noticias guardadas.
 - Si fallan todas, se sigue sirviendo la última versión buena.
 
 ## Publicación

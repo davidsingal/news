@@ -12,7 +12,7 @@ export const revalidate = 900;
 const STORIES_PER_SECTION = 4;
 
 export default async function FrontPage() {
-  const { highlights, sections, failedSources } = await getFrontPage();
+  const { highlights, sections, failedSources, savedSources } = await getFrontPage();
   return (
     <>
       <h1 className="visually-hidden">Noticias destacadas</h1>
@@ -47,7 +47,7 @@ export default async function FrontPage() {
             </section>
           ))}
       </div>
-      <PageFooter failedSources={failedSources} />
+      <PageFooter failedSources={failedSources} savedSources={savedSources} />
     </>
   );
 }

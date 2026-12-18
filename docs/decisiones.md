@@ -102,3 +102,13 @@ Los avisos no van dentro de la página cacheada, como las noticias, sino que el 
 ## 17. Planes para niños de 1 a 8 años
 
 **2026-12-18.** Cuentacuentos, títeres, belenes vivientes, cabalgatas o PortAventura suben en Venturada y Tarragona, y bajan los planes juveniles o para mayores. La edad se deduce de las palabras del titular, porque los feeds no la indican.
+
+## 18. Última copia buena de cada fuente
+
+**2026-12-18.** Varias fuentes fallan a ratos desde Vercel y sus noticias desaparecían hasta la siguiente actualización. Se guarda la última respuesta buena en Runtime Cache de Vercel, que se conserva entre despliegues y no obliga a añadir una base de datos.
+
+Es una caché, no un almacén: Vercel puede borrar copias antes de 24 horas, y producción y pruebas no las comparten. Los avisos de AEMET quedan fuera a propósito, porque un aviso antiguo es peor que reconocer que no se ha podido consultar.
+
+## 19. Hacker News por su API de búsqueda
+
+**2026-12-18.** El feed de hnrss.org, un servicio de terceros, fallaba a menudo. Se usa la API pública de Algolia para Hacker News: historias con 150 puntos o más de las últimas 72 horas, primero las más votadas.

@@ -1,3 +1,5 @@
+import { hackerNewsUrl, parseHackerNews } from "./hacker-news.ts";
+import { withLastGood } from "./last-good.ts";
 import { parseFeed } from "./parse.ts";
 import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
@@ -7,7 +9,7 @@ export const FEED_REVALIDATE_SECONDS = 900;
 const FEED_TIMEOUT_MS = 6_000;
 
 export async function fetchFeed(source: Source): Promise<RawItem[]> {
-  const response = await fetch(source.url, {
+  const response = await fetch(source.hackerNews ? hackerNewsUrl(Date.now()) : source.url, {
     headers: {
       "User-Agent": "Mozilla/5.0 (compatible; PersonalNewsReader/1.0)",
       Accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8",
@@ -16,28 +18,40 @@ export async function fetchFeed(source: Source): Promise<RawItem[]> {
     next: { revalidate: FEED_REVALIDATE_SECONDS },
   } as RequestInit);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return parseFeed(await response.text(), source.url);
+  const body = await response.text();
+  return source.hackerNews ? parseHackerNews(body) : parseFeed(body, source.url);
 }
 
 export interface SectionNews {
   section: Section;
   articles: Article[];
   failedSources: string[];
+  /** Sources that failed but still show the last copy saved. */
+  savedSources: string[];
 }
 
 /** A broken source never breaks the page: it is logged and reported in the footer. */
 export async function getSectionNews(section: Section): Promise<SectionNews> {
   const now = Date.now();
-  const results = await Promise.allSettled(section.sources.map(fetchFeed));
+  const results = await Promise.allSettled(section.sources.map((source) => withLastGood(source, fetchFeed, now)));
   const failedSources: string[] = [];
+  const savedSources: string[] = [];
   const articles = results.flatMap((result, index) => {
     const source = section.sources[index]!;
-    if (result.status === "fulfilled") return toArticles(result.value, source, section, now);
+    if (result.status === "fulfilled") {
+      if (result.value.savedAt) savedSources.push(source.name);
+      return toArticles(result.value.items, source, section, now);
+    }
     console.error(`[feeds] ${section.id}/${source.name}: ${String(result.reason)}`);
     failedSources.push(source.name);
     return [];
   });
-  return { section, articles: limitPerSource(mergeStories(articles), section.maxPerSource), failedSources };
+  return {
+    section,
+    articles: limitPerSource(mergeStories(articles), section.maxPerSource),
+    failedSources,
+    savedSources,
+  };
 }
 
 /** Throwing during revalidation makes Next.js keep serving the last good page. */
@@ -58,5 +72,10 @@ export async function getFrontPage() {
     ...news,
     articles: news.articles.filter(({ url }) => !shown.has(url) && shown.add(url)),
   }));
-  return { highlights, sections: rest, failedSources: [...new Set(sections.flatMap((s) => s.failedSources))] };
+  return {
+    highlights,
+    sections: rest,
+    failedSources: [...new Set(sections.flatMap((s) => s.failedSources))],
+    savedSources: [...new Set(sections.flatMap((s) => s.savedSources))],
+  };
 }

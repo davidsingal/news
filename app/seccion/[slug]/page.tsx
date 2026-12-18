@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SectionPage({ params }: Props) {
   const section = getSection((await params).slug);
   if (!section) notFound();
-  const { articles, failedSources } = await getSectionNews(section);
+  const { articles, failedSources, savedSources } = await getSectionNews(section);
   assertNotEmpty(articles.length);
   return (
     <>
@@ -48,7 +48,7 @@ export default async function SectionPage({ params }: Props) {
           </li>
         ))}
       </ol>
-      <PageFooter failedSources={failedSources} />
+      <PageFooter failedSources={failedSources} savedSources={savedSources} />
     </>
   );
 }

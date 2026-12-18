@@ -16,6 +16,7 @@
     "check:feeds": "node scripts/check-feeds.ts"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.3",
     "entities": "^9.0.0",
     "fast-xml-parser": "^5.12.1",
     "next": "^16.5.2",

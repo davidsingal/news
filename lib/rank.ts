@@ -5,7 +5,7 @@ const FUTURE_TOLERANCE = 2 * HOUR;
 /** Many feeds are chronological, so the position only nudges the score. */
 const MIN_PROMINENCE = 0.65;
 const COVERAGE_BONUS = 0.6;
-const DEFAULT_MAX_PER_SOURCE = 3;
+const DEFAULT_MAX_PER_SOURCE = 4;
 
 export const MAX_HIGHLIGHTS = 16;
 const MAX_HIGHLIGHTS_PER_SECTION = 3;
