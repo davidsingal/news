@@ -64,3 +64,15 @@ Sin feed municipal utilizable:
 | Gargantilla del Lozoya | No se encontró la web |
 
 La prensa sobre los pueblos de la zona llega con una búsqueda de Google News, lo que amplía la decisión 2. Se descartan resultados electorales, marcadores deportivos, páginas del tiempo y El Molar de Tarragona.
+
+## 12. Revisión de prioridades y pesos
+
+**2026-12-18.** Se midió la portada con noticias reales y había tres problemas:
+
+| Problema | Cambio |
+| --- | --- |
+| Lo recién publicado ganaba a lo importante: una noticia en 3 medios quedaba fuera de las 10 primeras | La cobertura pasa de +30 % a +60 % por medio, y la posición en el feed pesa menos |
+| Un medio que publica mucho copaba la sección (6 de 10 en Programación) | Límite por fuente en todas las secciones |
+| Un cuentacuentos puntuaba más que unas obras | Temas con subida o bajada en cada sección, que sustituyen a las palabras clave con un único peso |
+
+Los pesos son un punto de partida elegido a mano, no calculado. Se ajustan en `lib/sections.ts` mirando el resultado con `pnpm rank`. Los temas se buscan solo en el titular, así que un titular ambiguo puede clasificarse mal. Todas las secciones valen lo mismo en la portada.

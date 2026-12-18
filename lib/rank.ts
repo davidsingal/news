@@ -1,12 +1,21 @@
-import type { Article, RawItem, Section, Source } from "./types.ts";
+import type { Article, RawItem, Section, Source, Topic } from "./types.ts";
 
 const HOUR = 3_600_000;
 const FUTURE_TOLERANCE = 2 * HOUR;
-const KEYWORD_BOOST = 1.6;
-const DEMOTE_FACTOR = 0.4;
+/** Many feeds are chronological, so the position only nudges the score. */
+const MIN_PROMINENCE = 0.65;
+const COVERAGE_BONUS = 0.6;
+const DEFAULT_MAX_PER_SOURCE = 3;
 
 export const MAX_HIGHLIGHTS = 10;
 const MAX_HIGHLIGHTS_PER_SECTION = 2;
+
+/** The strongest boost and the strongest penalty apply; several boosts never pile up. */
+function applyTopics(title: string, topics: Topic[] = []) {
+  const matched = topics.filter(({ match }) => match.test(title));
+  const factors = matched.map(({ factor }) => factor);
+  return { factor: Math.max(1, ...factors) * Math.min(1, ...factors), labels: matched.map(({ label }) => label) };
+}
 
 export function toArticles(items: RawItem[], source: Source, section: Section, now: number): Article[] {
   return items.flatMap((item, position) => {
@@ -21,15 +30,12 @@ export function toArticles(items: RawItem[], source: Source, section: Section, n
     if (age < -FUTURE_TOLERANCE || age > section.maxAgeHours * HOUR) return [];
     if (section.exclude?.test(`${title} ${publisher ?? ""}`)) return [];
 
-    const matches = section.keywords?.test(`${title} ${item.excerpt ?? ""}`) ?? false;
-    if (source.onlyKeywords && !matches) return [];
+    if (source.onlyKeywords && !section.keywords?.test(`${title} ${item.excerpt ?? ""}`)) return [];
 
-    const demoted = section.demote?.test(title) ?? false;
-
-    const decay = 0.5 ** (Math.max(age, 0) / HOUR / section.halfLifeHours);
-    // Publishers put their main stories first.
-    const prominence = 1 / (1 + position * 0.04);
-    const score = (source.weight ?? 1) * decay * prominence * (matches ? KEYWORD_BOOST : 1) * (demoted ? DEMOTE_FACTOR : 1);
+    const topics = applyTopics(title, section.topics);
+    const freshness = 0.5 ** (Math.max(age, 0) / HOUR / section.halfLifeHours);
+    const prominence = Math.max(MIN_PROMINENCE, 1 / (1 + position * 0.04));
+    const score = (source.weight ?? 1) * freshness * prominence * topics.factor;
 
     return [
       {
@@ -44,6 +50,7 @@ export function toArticles(items: RawItem[], source: Source, section: Section, n
         excerpt: source.excerpt === false ? undefined : item.excerpt,
         image: item.image,
         score,
+        topics: topics.labels,
         alsoIn: [],
       },
     ];
@@ -96,18 +103,21 @@ export function mergeStories(articles: Article[]): Article[] {
   }
   // A story several publishers carry matters more.
   return groups
-    .map(({ lead }) => ({ ...lead, score: lead.score * (1 + 0.3 * Math.min(lead.alsoIn.length, 3)) }))
+    .map(({ lead }) => ({ ...lead, score: lead.score * (1 + COVERAGE_BONUS * Math.min(lead.alsoIn.length, 3)) }))
     .sort((a, b) => b.score - a.score);
 }
 
-/** Expects articles sorted by score. */
-export function limitPerSource(articles: Article[], max = Infinity): Article[] {
+/** Expects articles sorted by score. What exceeds the limit goes last, so a section is never left short. */
+export function limitPerSource(articles: Article[], max = DEFAULT_MAX_PER_SOURCE): Article[] {
   const counts = new Map<string, number>();
-  return articles.filter(({ source }) => {
-    const count = (counts.get(source) ?? 0) + 1;
-    counts.set(source, count);
-    return count <= max;
-  });
+  const first: Article[] = [];
+  const overflow: Article[] = [];
+  for (const article of articles) {
+    const count = (counts.get(article.source) ?? 0) + 1;
+    counts.set(article.source, count);
+    (count <= max ? first : overflow).push(article);
+  }
+  return [...first, ...overflow];
 }
 
 /**

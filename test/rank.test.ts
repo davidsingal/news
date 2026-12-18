@@ -31,6 +31,7 @@ const article = (title: string, score: number, id: SectionId = "nacional", sourc
   section: id,
   publishedAt: NOW,
   score,
+  topics: [],
   alsoIn: [],
 });
 
@@ -83,20 +84,41 @@ it("never merges notices of different town halls", () => {
   expect(mergeStories([notice("A"), { ...notice("B"), official: false }])).toHaveLength(1);
 });
 
-it("limits how many items a source can have", () => {
-  const items = ["uno", "dos", "tres"].map((title) => article(title, 1));
-  expect(limitPerSource(items, 2).map((a) => a.title)).toEqual(["uno", "dos"]);
-  expect(limitPerSource(items)).toHaveLength(3);
+it("moves what exceeds the limit of a source to the end", () => {
+  const items = [article("uno", 3), article("dos", 2), article("tres", 1, "nacional", "B")];
+  expect(limitPerSource(items, 1).map((a) => a.title)).toEqual(["uno", "tres", "dos"]);
 });
 
-it("ranks administrative notices lower", () => {
-  const [news, notice] = toArticles(
-    [item("Fiesta"), item("Pleno ordinario")],
-    { name: "S", url: "https://example.com" },
-    { ...section, demote: /pleno/i },
-    NOW,
-  );
-  expect(notice!.score).toBeLessThan(news!.score / 2);
+describe("topics", () => {
+  const source = { name: "S", url: "https://example.com" };
+  const topics = [
+    { label: "obras", match: /obras/i, factor: 2 },
+    { label: "agua", match: /agua/i, factor: 1.5 },
+    { label: "pleno", match: /pleno/i, factor: 0.4 },
+  ];
+  // One item per call, so that the position does not affect the comparison.
+  const score = (title: string) => toArticles([item(title)], source, { ...section, topics }, NOW)[0]!;
+
+  it("applies the strongest boost and the strongest penalty", () => {
+    const base = score("Nada").score;
+    expect(score("Obras del agua").score).toBeCloseTo(base * 2);
+    expect(score("Pleno").score).toBeCloseTo(base * 0.4);
+    expect(score("Pleno sobre obras").score).toBeCloseTo(base * 0.8);
+  });
+
+  it("records which topics matched", () => {
+    expect(score("Obras del agua").topics).toEqual(["obras", "agua"]);
+  });
+});
+
+it("matches section topics as whole words with accents", () => {
+  const local = SECTIONS.find(({ id }) => id === "venturada")!;
+  const labels = (title: string) =>
+    local.topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
+  expect(labels("Nuevos horarios líneas 191 y 193 autobuses")).toEqual(["servicios y sucesos"]);
+  expect(labels("Comienzan las obras en Venturada")).toEqual(["Venturada", "servicios y sucesos"]);
+  expect(labels("Cuentacuentos")).toEqual(["agenda"]);
+  expect(labels("Maniobras")).toEqual([]);
 });
 
 describe("pickHighlights", () => {

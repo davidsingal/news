@@ -12,6 +12,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "rank": "node scripts/explain-ranking.ts",
     "check:feeds": "node scripts/check-feeds.ts"
   },
   "dependencies": {

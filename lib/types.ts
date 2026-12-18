@@ -27,6 +27,13 @@ export interface Source {
   excerpt?: boolean;
 }
 
+/** Raises (factor > 1) or lowers (factor < 1) the items whose title matches. */
+export interface Topic {
+  label: string;
+  match: RegExp;
+  factor: number;
+}
+
 export interface Section {
   id: SectionId;
   title: string;
@@ -35,13 +42,12 @@ export interface Section {
   halfLifeHours: number;
   /** Items older than this are dropped. */
   maxAgeHours: number;
-  /** Items matching this rank higher. */
+  /** Used by sources with `onlyKeywords`. */
   keywords?: RegExp;
   /** Items whose title matches this are dropped. */
   exclude?: RegExp;
-  /** Items whose title matches this rank lower. */
-  demote?: RegExp;
-  /** Most items a single source can have in the section. */
+  topics?: Topic[];
+  /** Items a single source can have before the rest of the sources go first. */
   maxPerSource?: number;
   sources: Source[];
 }
@@ -72,6 +78,8 @@ export interface Article {
   excerpt?: string;
   image?: string;
   score: number;
+  /** Labels of the topics that changed the score. */
+  topics: string[];
   /** Other publishers covering the same story. */
   alsoIn: SourceLink[];
 }
