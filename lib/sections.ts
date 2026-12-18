@@ -20,6 +20,12 @@ const FAMILY_PLANS = words(
   "qué hacer|què fer|planes|de ruta|agenda|fin de semana|cap de setmana|famili*|famíli*|niñ*|nens|infantil*|taller*|cuento*|conte|contes|espectacle*|espectáculo*|festival*|fira|feria|pessebre*|belén|belenes|cabalgata*|cavalcada*|pista de hielo|pista de gel|portaventura|museu*|museo*|amfiteatre|anfiteatro|castell*",
 );
 
+/** Plans for children from 1 to 8 years old. */
+const SMALL_CHILDREN = words(
+  "cuentacuentos|cuento*|conte|contes|contacontes|infantil*|niñ*|nens|nenes|bebé*|nadons|petits|ludoteca|títere*|titelles|circo|circ|magia|màgia|granja|papá noel|pare noel|reyes magos|reis mags|cabalgata*|cavalcada*|pista de hielo|pista de gel|patinar|portaventura|aquopolis|parque infantil|parc infantil|parc de nadal|belén viviente|pessebre vivent",
+);
+const OTHER_AGES = words("joven|jóvenes|jove|joves|juvenil*|mayores de|tercera edad|gent gran|jubila*");
+
 /** Single place to personalise the site: sections, sources, weights and keywords. */
 export const SECTIONS: Section[] = [
   {
@@ -42,10 +48,12 @@ export const SECTIONS: Section[] = [
         ),
         factor: 1.6,
       },
+      { label: "niños pequeños", match: SMALL_CHILDREN, factor: 1.5 },
+      { label: "otras edades", match: OTHER_AGES, factor: 0.6 },
       {
         label: "agenda",
         match: words(
-          "cuentacuentos|cuento*|taller*|teatro|cine|concierto*|villancico*|belén|belenes|concurso*|sorteo|excursión|navidad|navidades|torneo|campamento*|papá noel|reyes|patinar|fiesta*|planes|feria|festival",
+          "taller*|teatro|cine|concierto*|villancico*|belenes|concurso*|sorteo|excursión|torneo|fiesta*|planes|feria|festival",
         ),
         factor: 0.7,
       },
@@ -100,7 +108,9 @@ export const SECTIONS: Section[] = [
       { label: "guía del fin de semana", match: /qué hacer en tarragona este fin de semana/i, factor: 4 },
       { label: "mar y tiempo", match: SEA_AND_WEATHER, factor: 2 },
       { label: "puerto y barco", match: PORT, factor: 1.7 },
-      { label: "planes en familia", match: FAMILY_PLANS, factor: 1.8 },
+      { label: "planes en familia", match: FAMILY_PLANS, factor: 1.6 },
+      { label: "niños pequeños", match: SMALL_CHILDREN, factor: 2 },
+      { label: "otras edades", match: OTHER_AGES, factor: 0.6 },
       {
         label: "moverse y servicios",
         match: words("ap-7|a-7|n-340|tren*|rodalies|autobús|autobuses|bus|aparcamiento*|parking|tráfico|trànsit|corte*|restaurante*|mercado*|mercat*"),
@@ -109,7 +119,7 @@ export const SECTIONS: Section[] = [
       {
         label: "política y empresa",
         match: words(
-          "pleno|ple|presupuesto*|pressupost*|oposición|oposició|psc|erc|pp|vox|junts|alcalde*|alcaldessa|concejal*|regidor*|logístic*|logistics|empresarial*|hub|hubs|inversión|inversions|ferroviari*|contenidor*|contenedor*|drons|jubila*|desnonament*|desahucio*|judici*|juicio*",
+          "pleno|ple|presupuesto*|pressupost*|oposición|oposició|psc|erc|pp|vox|junts|alcalde*|alcaldessa|concejal*|regidor*|logístic*|logistics|empresarial*|hub|hubs|inversión|inversions|ferroviari*|contenidor*|contenedor*|drons|desnonament*|desahucio*|judici*|juicio*",
         ),
         factor: 0.5,
       },

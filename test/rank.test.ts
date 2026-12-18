@@ -117,7 +117,8 @@ it("matches section topics as whole words with accents", () => {
     local.topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
   expect(labels("Nuevos horarios líneas 191 y 193 autobuses")).toEqual(["servicios y sucesos"]);
   expect(labels("Comienzan las obras en Venturada")).toEqual(["Venturada", "servicios y sucesos"]);
-  expect(labels("Cuentacuentos")).toEqual(["agenda"]);
+  expect(labels("Cuentacuentos")).toEqual(["niños pequeños"]);
+  expect(labels("Sala Joven Cotos")).toEqual(["otras edades"]);
   expect(labels("Maniobras")).toEqual([]);
 });
 

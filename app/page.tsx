@@ -3,6 +3,7 @@ import { PageFooter } from "../components/page-footer.tsx";
 import { WeekendForecast } from "../components/sea-forecast.tsx";
 import { SignalFlag } from "../components/signal-flag.tsx";
 import { Story } from "../components/story.tsx";
+import { WeatherAlerts } from "../components/weather-alerts.tsx";
 import { getFrontPage } from "../lib/news.ts";
 
 // Keep in sync with FEED_REVALIDATE_SECONDS: Next.js needs a literal here.
@@ -15,6 +16,7 @@ export default async function FrontPage() {
   return (
     <>
       <h1 className="visually-hidden">Noticias destacadas</h1>
+      <WeatherAlerts />
       {highlights.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
       <ol className="highlights">
         {highlights.map((article, index) => (

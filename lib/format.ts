@@ -17,3 +17,16 @@ export function formatDay(date: string): string {
   const label = day.format(new Date(`${date}T12:00:00Z`)).replace(",", "");
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
+
+const time = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE });
+const localDay = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", timeZone: TIME_ZONE });
+
+export const formatTime = (timestamp: number) => time.format(timestamp);
+
+/** "sábado 19, de 09:00 a 19:59", or both days when they differ. */
+export function formatPeriod(from: number, to: number): string {
+  const [first, last] = [from, to].map((timestamp) => localDay.format(timestamp).replace(",", ""));
+  return first === last
+    ? `${first}, de ${formatTime(from)} a ${formatTime(to)}`
+    : `del ${first} a las ${formatTime(from)} al ${last} a las ${formatTime(to)}`;
+}

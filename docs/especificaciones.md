@@ -40,12 +40,20 @@ Las fuentes de cada una están en `lib/sections.ts`.
 - Se avisa cuando está en catalán o en inglés. No se traduce.
 - Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye.
 
+## Avisos de AEMET
+
+- La portada abre con los avisos de Venturada (zona «Sierra de Madrid») y Tarragona (zona «Litoral norte de Tarragona»). Cada una de esas dos secciones muestra solo los suyos.
+- Cada aviso indica nivel, fenómeno y horario. Primero los más graves; los terminados desaparecen.
+- Se consultan al abrir la página y cada 5 minutos mientras está a la vista, con una antigüedad máxima de unos 5 minutos. Se muestra la hora de la consulta.
+- «Sin avisos» solo aparece si AEMET ha respondido. Si la consulta falla, se dice y se enlaza a AEMET.
+- Un aviso con un texto que la web no entiende se muestra tal cual.
+
 ## Mar y tiempo en Tarragona
 
 - La página de Tarragona muestra 7 días de oleaje, viento en nudos con rachas, cielo, lluvia y temperatura, y la temperatura del agua. El fin de semana (viernes a domingo) va destacado.
 - La portada resume solo el fin de semana más próximo.
 - Son los valores máximos del día en un punto del mar frente al puerto, según Open-Meteo. El estado de la mar usa la escala Douglas.
-- Es orientativo: se enlaza a la predicción costera de AEMET y a Puertos del Estado, que son las fuentes oficiales. No muestra avisos oficiales.
+- Es orientativo: se enlaza a la predicción costera de AEMET y a Puertos del Estado, que son las fuentes oficiales.
 - Se actualiza como mucho cada hora. Si el servicio falla, el panel no aparece.
 
 ## Orden
@@ -63,8 +71,8 @@ peso de la fuente × frescura × posición × temas × cobertura
 
 | Sección | Sube | Baja |
 | --- | --- | --- |
-| Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 | Agenda ×0,7 · Trámites ×0,4 |
-| Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Planes en familia ×1,8 · Puerto y barco ×1,7 · Moverse y servicios ×1,3 | Política y empresa ×0,5 |
+| Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 · Niños pequeños ×1,5 | Agenda ×0,7 · Otras edades ×0,6 · Trámites ×0,4 |
+| Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Niños pequeños ×2 · Puerto y barco ×1,7 · Planes en familia ×1,6 · Moverse y servicios ×1,3 | Otras edades ×0,6 · Política y empresa ×0,5 |
 | España | | Opinión ×0,6 · Deporte ×0,2 |
 | Internacional | | Famosos y virales ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
@@ -99,4 +107,4 @@ Para las 16 destacadas, la puntuación se calcula en relación con la mejor noti
 
 ## Sin hacer todavía
 
-- Resúmenes con IA, búsqueda, guardar o marcar como leído y avisos.
+- Resúmenes con IA, búsqueda, guardar o marcar como leído y notificaciones.

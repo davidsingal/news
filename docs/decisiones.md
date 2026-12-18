@@ -91,4 +91,14 @@ Sin feed utilizable: Ajuntament de Tarragona, Tarragona Turisme, Nàutic Tarrago
 
 ## 15. Open-Meteo para el mar y el tiempo
 
-**2026-12-18.** Es gratuito para uso no comercial, no pide clave y da oleaje y viento en una respuesta sencilla. AEMET es la fuente oficial, pero su API exige clave y su predicción costera es texto; por eso se enlaza en lugar de integrarse. Si se quieren avisos oficiales dentro de la web, habrá que pedir esa clave.
+**2026-12-18.** Es gratuito para uso no comercial, no pide clave y da oleaje y viento en una respuesta sencilla. AEMET es la fuente oficial, pero su API exige clave y su predicción costera es texto; por eso se enlaza en lugar de integrarse. Los avisos oficiales sí se integran, por otra vía (decisión 16).
+
+## 16. Avisos de AEMET desde sus feeds públicos
+
+**2026-12-18.** AEMET publica los avisos de cada zona en RSS, sin clave. Las zonas son las que la propia AEMET asigna a cada municipio en su página de predicción.
+
+Los avisos no van dentro de la página cacheada, como las noticias, sino que el navegador los pide a `/api/alerts`. Con ISR, la primera visita tras horas sin tráfico vería una copia antigua, y un «sin avisos» caducado sería peligroso.
+
+## 17. Planes para niños de 1 a 8 años
+
+**2026-12-18.** Cuentacuentos, títeres, belenes vivientes, cabalgatas o PortAventura suben en Venturada y Tarragona, y bajan los planes juveniles o para mayores. La edad se deduce de las palabras del titular, porque los feeds no la indican.

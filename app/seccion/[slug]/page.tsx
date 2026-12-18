@@ -4,6 +4,7 @@ import { PageFooter } from "../../../components/page-footer.tsx";
 import { SeaForecast } from "../../../components/sea-forecast.tsx";
 import { SignalFlag } from "../../../components/signal-flag.tsx";
 import { Story } from "../../../components/story.tsx";
+import { WeatherAlerts } from "../../../components/weather-alerts.tsx";
 import { assertNotEmpty, getSectionNews } from "../../../lib/news.ts";
 import { MAX_HIGHLIGHTS } from "../../../lib/rank.ts";
 import { getSection, SECTIONS } from "../../../lib/sections.ts";
@@ -37,6 +38,7 @@ export default async function SectionPage({ params }: Props) {
         </h1>
         <p>{section.description}</p>
       </header>
+      {(section.id === "venturada" || section.id === "tarragona") && <WeatherAlerts only={section.id} />}
       {section.id === "tarragona" && <SeaForecast />}
       {articles.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
       <ol className="highlights">
