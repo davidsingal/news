@@ -10,6 +10,16 @@ const words = (list: string) =>
 const townHalls = (towns: [name: string, url: string][]): Source[] =>
   towns.map(([name, url]) => ({ name: `Ayto. de ${name}`, url, official: true }));
 
+const SEA_AND_WEATHER = words(
+  "temporal|oleaje|onatge|olas|viento*|vent|ventades|lluvia*|pluja|pluges|borrasca*|alerta*|meteorológic*|meteorològic*|mestral|llevant|garbí|estado de la mar|estat de la mar|playa*|platja|platges",
+);
+const PORT = words(
+  "port de tarragona|puerto de tarragona|port tarraco|port esportiu|puerto deportivo|nàutic*|náutic*|serrallo|moll|muelle|amarre*|amarrador*|amarratge*|marina|veler*|embarcacion*|embarcació|barco*|vaixell*|autoritat portuària|autoridad portuaria|creuer*|crucero*",
+);
+const FAMILY_PLANS = words(
+  "qué hacer|què fer|planes|de ruta|agenda|fin de semana|cap de setmana|famili*|famíli*|niñ*|nens|infantil*|taller*|cuento*|conte|contes|espectacle*|espectáculo*|festival*|fira|feria|pessebre*|belén|belenes|cabalgata*|cavalcada*|pista de hielo|pista de gel|portaventura|museu*|museo*|amfiteatre|anfiteatro|castell*",
+);
+
 /** Single place to personalise the site: sections, sources, weights and keywords. */
 export const SECTIONS: Section[] = [
   {
@@ -79,23 +89,55 @@ export const SECTIONS: Section[] = [
   {
     id: "tarragona",
     title: "Tarragona",
-    description: "La ciudad, el puerto y la costa donde está el barco",
-    halfLifeHours: 24,
-    maxAgeHours: 24 * 5,
-    maxPerSource: 10,
+    description: "Mar, puerto y planes en familia para los días de barco",
+    halfLifeHours: 48,
+    maxAgeHours: 24 * 7,
+    maxPerSource: 5,
+    keywords: new RegExp([SEA_AND_WEATHER, PORT, FAMILY_PLANS].map(({ source }) => source).join("|"), "iu"),
+    exclude: /eleccion(es)?|eleccions|real zaragoza|sortir amb nens|barcelona con niños|en barcelona|a barcelona|nombre de niñ[oa]|marcador|alineaciones/i,
     topics: [
+      // Published days ahead, so it has to outlive newer stories until the weekend.
+      { label: "guía del fin de semana", match: /qué hacer en tarragona este fin de semana/i, factor: 4 },
+      { label: "mar y tiempo", match: SEA_AND_WEATHER, factor: 2 },
+      { label: "puerto y barco", match: PORT, factor: 1.7 },
+      { label: "planes en familia", match: FAMILY_PLANS, factor: 1.8 },
       {
-        label: "puerto y barco",
-        match: words(
-          "port de tarragona|puerto de tarragona|port tarraco|nàutic*|náutic*|serrallo|moll|muelle|amarre*|amarrador*|marina|veler*|autoritat portuària|autoridad portuaria|creuer*|crucero*",
-        ),
-        factor: 1.6,
+        label: "moverse y servicios",
+        match: words("ap-7|a-7|n-340|tren*|rodalies|autobús|autobuses|bus|aparcamiento*|parking|tráfico|trànsit|corte*|restaurante*|mercado*|mercat*"),
+        factor: 1.3,
       },
-      { label: "meteorología", match: words("temporal|oleaje|onatge|viento|vent|lluvia*|pluja|pluges|alerta|borrasca"), factor: 1.4 },
+      {
+        label: "política y empresa",
+        match: words(
+          "pleno|ple|presupuesto*|pressupost*|oposición|oposició|psc|erc|pp|vox|junts|alcalde*|alcaldessa|concejal*|regidor*|logístic*|logistics|empresarial*|hub|hubs|inversión|inversions|ferroviari*|contenidor*|contenedor*|drons|jubila*|desnonament*|desahucio*|judici*|juicio*",
+        ),
+        factor: 0.5,
+      },
     ],
     sources: [
-      { name: "Diari de Tarragona", url: "https://www.diaridetarragona.com/rss/tarragona", weight: 1.1 },
+      { name: "Diari de Tarragona", url: "https://www.diaridetarragona.com/rss/tarragona" },
+      { name: "Diari de Tarragona", url: "https://www.diaridetarragona.com/rss/ocio", weight: 1.2 },
+      { name: "Diari de Tarragona", url: "https://www.diaridetarragona.com/rss/costa", onlyKeywords: true },
       { name: "Tarragona Digital", url: "https://tarragonadigital.com/rss", lang: "ca" },
+      { name: "Port de Tarragona", url: "https://www.porttarragona.cat/ca/noticies?format=feed&type=rss", lang: "ca", official: true, weight: 1.3 },
+      { name: "Ajuntament de Salou", url: "https://www.salou.cat/RSS", lang: "ca", official: true, onlyKeywords: true, weight: 0.8 },
+      { name: "Ajuntament de Cambrils", url: "https://www.cambrils.cat/RSS", lang: "ca", official: true, onlyKeywords: true, weight: 0.8 },
+      {
+        name: "Google News (mar y tiempo)",
+        url: googleNews("Tarragona (temporal OR oleaje OR viento OR lluvia OR playa OR amarres) when:4d"),
+        aggregator: true,
+        onlyKeywords: true,
+        excerpt: false,
+        weight: 0.85,
+      },
+      {
+        name: "Google News (planes)",
+        url: googleNews('Tarragona ("en familia" OR niños OR planes OR "fin de semana" OR PortAventura) when:6d'),
+        aggregator: true,
+        onlyKeywords: true,
+        excerpt: false,
+        weight: 0.85,
+      },
     ],
   },
   {

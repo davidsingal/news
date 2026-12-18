@@ -7,8 +7,8 @@ const MIN_PROMINENCE = 0.65;
 const COVERAGE_BONUS = 0.6;
 const DEFAULT_MAX_PER_SOURCE = 3;
 
-export const MAX_HIGHLIGHTS = 10;
-const MAX_HIGHLIGHTS_PER_SECTION = 2;
+export const MAX_HIGHLIGHTS = 16;
+const MAX_HIGHLIGHTS_PER_SECTION = 3;
 
 /** The strongest boost and the strongest penalty apply; several boosts never pile up. */
 function applyTopics(title: string, topics: Topic[] = []) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageFooter } from "../../../components/page-footer.tsx";
+import { SeaForecast } from "../../../components/sea-forecast.tsx";
 import { SignalFlag } from "../../../components/signal-flag.tsx";
 import { Story } from "../../../components/story.tsx";
 import { assertNotEmpty, getSectionNews } from "../../../lib/news.ts";
@@ -36,6 +37,7 @@ export default async function SectionPage({ params }: Props) {
         </h1>
         <p>{section.description}</p>
       </header>
+      {section.id === "tarragona" && <SeaForecast />}
       {articles.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
       <ol className="highlights">
         {articles.slice(0, MAX_HIGHLIGHTS).map((article, index) => (

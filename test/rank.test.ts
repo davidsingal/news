@@ -121,16 +121,28 @@ it("matches section topics as whole words with accents", () => {
   expect(labels("Maniobras")).toEqual([]);
 });
 
+it("recognises what matters for a weekend on the boat", () => {
+  const { topics } = SECTIONS.find(({ id }) => id === "tarragona")!;
+  const labels = (title: string) => topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
+  expect(labels("Qué hacer en Tarragona este fin de semana, del 18 al 20 de diciembre")).toEqual([
+    "guía del fin de semana",
+    "planes en familia",
+  ]);
+  expect(labels("El viento ganará fuerza en Tarragona")).toEqual(["mar y tiempo"]);
+  expect(labels("Activitats familiars al Serrallo")).toEqual(["puerto y barco", "planes en familia"]);
+  expect(labels("La oposición critica el presupuesto en el pleno")).toEqual(["política y empresa"]);
+});
+
 describe("pickHighlights", () => {
   const words = ["alfa", "bravo", "charlie", "delta", "eco", "foxtrot", "golf", "hotel", "india", "julieta"];
   const full = SECTIONS.map(({ id }) => words.map((word, i) => article(`${id} ${word} noticia`, 1 - i * 0.05, id)));
 
-  it("returns at most 10, covering every section with 2 at most", () => {
+  it("returns at most 16, covering every section with 3 at most", () => {
     const picked = pickHighlights(full);
-    expect(picked).toHaveLength(10);
+    expect(picked).toHaveLength(16);
     const counts = Map.groupBy(picked, (a) => a.section);
     expect(counts.size).toBe(SECTIONS.length);
-    expect(Math.max(...[...counts.values()].map((group) => group.length))).toBe(2);
+    expect(Math.max(...[...counts.values()].map((group) => group.length))).toBeLessThanOrEqual(3);
   });
 
   it("opens with the story most publishers carry", () => {

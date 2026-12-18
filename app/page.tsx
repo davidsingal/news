@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageFooter } from "../components/page-footer.tsx";
+import { WeekendForecast } from "../components/sea-forecast.tsx";
 import { SignalFlag } from "../components/signal-flag.tsx";
 import { Story } from "../components/story.tsx";
 import { getFrontPage } from "../lib/news.ts";
@@ -33,6 +34,7 @@ export default async function FrontPage() {
                   {section.title}
                 </Link>
               </h2>
+              {section.id === "tarragona" && <WeekendForecast />}
               <ul>
                 {articles.slice(0, STORIES_PER_SECTION).map((article) => (
                   <li key={article.url}>

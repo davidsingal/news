@@ -10,8 +10,8 @@ Una portada de uso personal que muestre lo importante del día en los temas que 
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Hasta 10 destacadas entre todas las secciones y, debajo, 4 titulares más por sección |
-| `/seccion/<id>` | Hasta 10 noticias de una sección |
+| `/` | Hasta 16 destacadas entre todas las secciones y, debajo, 4 titulares más por sección |
+| `/seccion/<id>` | Hasta 16 noticias de una sección |
 
 Una noticia no se repite dentro de la portada.
 
@@ -22,7 +22,7 @@ Cada sección se identifica con una bandera del Código Internacional de Señale
 | Sección | `id` | Bandera | Antigüedad máxima | Prioriza |
 | --- | --- | --- | --- | --- |
 | Venturada y Sierra Norte | `venturada` | V | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
-| Tarragona | `tarragona` | T | 5 días | Puerto, amarres, temporales |
+| Tarragona | `tarragona` | T | 7 días | Mar, tiempo, puerto y planes en familia |
 | España | `nacional` | N | 2 días | |
 | Internacional | `internacional` | I | 2 días | |
 | Fútbol | `futbol` | F | 2 días | |
@@ -40,6 +40,14 @@ Las fuentes de cada una están en `lib/sections.ts`.
 - Se avisa cuando está en catalán o en inglés. No se traduce.
 - Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye.
 
+## Mar y tiempo en Tarragona
+
+- La página de Tarragona muestra 7 días de oleaje, viento en nudos con rachas, cielo, lluvia y temperatura, y la temperatura del agua. El fin de semana (viernes a domingo) va destacado.
+- La portada resume solo el fin de semana más próximo.
+- Son los valores máximos del día en un punto del mar frente al puerto, según Open-Meteo. El estado de la mar usa la escala Douglas.
+- Es orientativo: se enlaza a la predicción costera de AEMET y a Puertos del Estado, que son las fuentes oficiales. No muestra avisos oficiales.
+- Se actualiza como mucho cada hora. Si el servicio falla, el panel no aparece.
+
 ## Orden
 
 Puntuación dentro de una sección:
@@ -56,7 +64,7 @@ peso de la fuente × frescura × posición × temas × cobertura
 | Sección | Sube | Baja |
 | --- | --- | --- |
 | Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 | Agenda ×0,7 · Trámites ×0,4 |
-| Tarragona | Puerto y barco ×1,6 · Meteorología ×1,4 | |
+| Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Planes en familia ×1,8 · Puerto y barco ×1,7 · Moverse y servicios ×1,3 | Política y empresa ×0,5 |
 | España | | Opinión ×0,6 · Deporte ×0,2 |
 | Internacional | | Famosos y virales ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
@@ -64,13 +72,13 @@ peso de la fuente × frescura × posición × temas × cobertura
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 
-**Reparto entre fuentes**: cada una coloca como máximo 3 noticias antes de dar paso a las demás (2 en Venturada, 4 en Fútbol, sin límite práctico en Tarragona, que solo tiene dos). Las que exceden el límite pasan al final, no se pierden.
+**Reparto entre fuentes**: cada una coloca como máximo 3 noticias antes de dar paso a las demás (2 en Venturada, 4 en Fútbol, 5 en Tarragona). Las que exceden el límite pasan al final, no se pierden.
 
 Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
 `pnpm rank` muestra la puntuación y los temas de cada noticia en directo. `pnpm rank venturada` lo limita a una sección.
 
-Para las 10 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entra primero una de cada sección; los huecos restantes van a las mejores, con un máximo de 2 por sección.
+Para las 16 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entra primero una de cada sección; los huecos restantes van a las mejores, con un máximo de 3 por sección.
 
 ## Actualización y fallos
 
@@ -91,4 +99,4 @@ Para las 10 destacadas, la puntuación se calcula en relación con la mejor noti
 
 ## Sin hacer todavía
 
-- Resúmenes con IA, búsqueda, guardar o marcar como leído, avisos y tiempo o estado de la mar.
+- Resúmenes con IA, búsqueda, guardar o marcar como leído y avisos.

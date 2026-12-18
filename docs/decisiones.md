@@ -76,3 +76,19 @@ La prensa sobre los pueblos de la zona llega con una búsqueda de Google News, l
 | Un cuentacuentos puntuaba más que unas obras | Temas con subida o bajada en cada sección, que sustituyen a las palabras clave con un único peso |
 
 Los pesos son un punto de partida elegido a mano, no calculado. Se ajustan en `lib/sections.ts` mirando el resultado con `pnpm rank`. Los temas se buscan solo en el titular, así que un titular ambiguo puede clasificarse mal. Todas las secciones valen lo mismo en la portada.
+
+## 13. De 10 a 16 noticias
+
+**2026-12-18.** Sustituye el límite de la decisión 4, en la portada y en cada sección. El máximo por sección en la portada sube de 2 a 3: con 2, las ocho secciones llenarían siempre los 16 huecos a partes iguales y el ranking no decidiría nada.
+
+## 14. Tarragona orientada a los días de barco
+
+**2026-12-18.** Se visita en fines de semana y vacaciones, así que interesa más el mar, el puerto y qué hacer en familia que la política local. Se añaden el Port de Tarragona, Salou, Cambrils, las secciones Ocio y Costa del Diari de Tarragona, y dos búsquedas en Google News (tiempo y planes).
+
+La guía semanal «Qué hacer en Tarragona este fin de semana» lleva un peso muy alto porque se publica días antes y, si no, quedaría enterrada al llegar el viernes.
+
+Sin feed utilizable: Ajuntament de Tarragona, Tarragona Turisme, Nàutic Tarragona y Port Torredembarra.
+
+## 15. Open-Meteo para el mar y el tiempo
+
+**2026-12-18.** Es gratuito para uso no comercial, no pide clave y da oleaje y viento en una respuesta sencilla. AEMET es la fuente oficial, pero su API exige clave y su predicción costera es texto; por eso se enlaza en lugar de integrarse. Si se quieren avisos oficiales dentro de la web, habrá que pedir esa clave.
