@@ -1,5 +1,5 @@
 import { parseFeed } from "./parse.ts";
-import { mergeStories, pickHighlights, toArticles } from "./rank.ts";
+import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
 import type { Article, RawItem, Section, Source } from "./types.ts";
 
@@ -37,7 +37,7 @@ export async function getSectionNews(section: Section): Promise<SectionNews> {
     failedSources.push(source.name);
     return [];
   });
-  return { section, articles: mergeStories(articles), failedSources };
+  return { section, articles: limitPerSource(mergeStories(articles), section.maxPerSource), failedSources };
 }
 
 /** Throwing during revalidation makes Next.js keep serving the last good page. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeStories, pickHighlights, toArticles } from "../lib/rank.ts";
+import { limitPerSource, mergeStories, pickHighlights, toArticles } from "../lib/rank.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import type { Article, RawItem, Section, SectionId } from "../lib/types.ts";
 
@@ -26,6 +26,7 @@ const article = (title: string, score: number, id: SectionId = "nacional", sourc
   url: `https://${source}.example/${encodeURIComponent(title)}`,
   source,
   viaGoogleNews: false,
+  official: false,
   lang: "es",
   section: id,
   publishedAt: NOW,
@@ -74,6 +75,28 @@ describe("mergeStories", () => {
     const stories = [article("El Congreso aprueba los presupuestos", 1), article("El Congreso debate la vivienda", 1)];
     expect(mergeStories(stories)).toHaveLength(2);
   });
+});
+
+it("never merges notices of different town halls", () => {
+  const notice = (source: string) => ({ ...article("Programación Navidad 2026/2027", 1, "venturada", source), official: true });
+  expect(mergeStories([notice("A"), notice("B")])).toHaveLength(2);
+  expect(mergeStories([notice("A"), { ...notice("B"), official: false }])).toHaveLength(1);
+});
+
+it("limits how many items a source can have", () => {
+  const items = ["uno", "dos", "tres"].map((title) => article(title, 1));
+  expect(limitPerSource(items, 2).map((a) => a.title)).toEqual(["uno", "dos"]);
+  expect(limitPerSource(items)).toHaveLength(3);
+});
+
+it("ranks administrative notices lower", () => {
+  const [news, notice] = toArticles(
+    [item("Fiesta"), item("Pleno ordinario")],
+    { name: "S", url: "https://example.com" },
+    { ...section, demote: /pleno/i },
+    NOW,
+  );
+  expect(notice!.score).toBeLessThan(news!.score / 2);
 });
 
 describe("pickHighlights", () => {

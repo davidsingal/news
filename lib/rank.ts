@@ -3,6 +3,7 @@ import type { Article, RawItem, Section, Source } from "./types.ts";
 const HOUR = 3_600_000;
 const FUTURE_TOLERANCE = 2 * HOUR;
 const KEYWORD_BOOST = 1.6;
+const DEMOTE_FACTOR = 0.4;
 
 export const MAX_HIGHLIGHTS = 10;
 const MAX_HIGHLIGHTS_PER_SECTION = 2;
@@ -23,10 +24,12 @@ export function toArticles(items: RawItem[], source: Source, section: Section, n
     const matches = section.keywords?.test(`${title} ${item.excerpt ?? ""}`) ?? false;
     if (source.onlyKeywords && !matches) return [];
 
+    const demoted = section.demote?.test(title) ?? false;
+
     const decay = 0.5 ** (Math.max(age, 0) / HOUR / section.halfLifeHours);
     // Publishers put their main stories first.
     const prominence = 1 / (1 + position * 0.04);
-    const score = (source.weight ?? 1) * decay * prominence * (matches ? KEYWORD_BOOST : 1);
+    const score = (source.weight ?? 1) * decay * prominence * (matches ? KEYWORD_BOOST : 1) * (demoted ? DEMOTE_FACTOR : 1);
 
     return [
       {
@@ -34,6 +37,7 @@ export function toArticles(items: RawItem[], source: Source, section: Section, n
         url: item.url,
         source: publisher ?? source.name,
         viaGoogleNews: source.aggregator ?? false,
+        official: source.official ?? false,
         lang: source.lang ?? "es",
         section: section.id,
         publishedAt: item.publishedAt,
@@ -75,7 +79,12 @@ export function mergeStories(articles: Article[]): Article[] {
   const groups: { lead: Article; tokens: Set<string> }[] = [];
   for (const article of articles.toSorted((a, b) => b.score - a.score)) {
     const tokens = titleTokens(article.title);
-    const group = groups.find((g) => g.lead.url === article.url || sameStory(g.tokens, tokens));
+    const group = groups.find(
+      (g) =>
+        g.lead.url === article.url ||
+        // Every town publishes its own "Programación de Navidad".
+        (!(g.lead.official && article.official && g.lead.source !== article.source) && sameStory(g.tokens, tokens)),
+    );
     if (!group) {
       groups.push({ lead: { ...article, alsoIn: [...article.alsoIn] }, tokens });
       continue;
@@ -89,6 +98,16 @@ export function mergeStories(articles: Article[]): Article[] {
   return groups
     .map(({ lead }) => ({ ...lead, score: lead.score * (1 + 0.3 * Math.min(lead.alsoIn.length, 3)) }))
     .sort((a, b) => b.score - a.score);
+}
+
+/** Expects articles sorted by score. */
+export function limitPerSource(articles: Article[], max = Infinity): Article[] {
+  const counts = new Map<string, number>();
+  return articles.filter(({ source }) => {
+    const count = (counts.get(source) ?? 0) + 1;
+    counts.set(source, count);
+    return count <= max;
+  });
 }
 
 /**

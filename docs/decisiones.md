@@ -48,3 +48,19 @@ Las nuevas se añaden al final. Si una deja de valer, se marca como sustituida e
 ## 10. Despliegue con la integración de Vercel, sin GitHub Actions
 
 **2026-12-18.** Vercel construye y publica al recibir cada cambio del repositorio. Evita mantener flujos de CI y guardar credenciales de Vercel en GitHub. A cambio, los tests no se ejecutan solos: hay que pasar `pnpm test` y `pnpm typecheck` antes de subir cambios.
+
+## 11. Ayuntamientos como fuente en la Sierra Norte
+
+**2026-12-18.** La prensa cubre poco estos municipios y sus ayuntamientos publican un feed propio, con enlace directo. Se usan los de Venturada, San Agustín del Guadalix, El Molar, Guadalix de la Sierra, Cabanillas, Redueña, Navalafuente, Bustarviejo, Valdemanco, La Cabrera, Lozoyuela y Buitrago.
+
+Sin feed municipal utilizable:
+
+| Municipio | Motivo |
+| --- | --- |
+| Pedrezuela | Ha desactivado los feeds; no se extrae la web por otra vía |
+| El Vellón | Su web no responde bien |
+| Torrelaguna | El feed no se actualiza desde mayo de 2025 |
+| Garganta de los Montes | El feed no se actualiza desde 2020 |
+| Gargantilla del Lozoya | No se encontró la web |
+
+La prensa sobre los pueblos de la zona llega con una búsqueda de Google News, lo que amplía la decisión 2. Se descartan resultados electorales, marcadores deportivos, páginas del tiempo y El Molar de Tarragona.

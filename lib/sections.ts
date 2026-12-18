@@ -1,25 +1,55 @@
-import type { Section } from "./types.ts";
+import type { Section, Source } from "./types.ts";
 
 const googleNews = (query: string) =>
   `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=es&gl=ES&ceid=ES:es`;
+
+/** Their titles rarely name the town, so they get no keyword boost: the weight makes up for it. */
+const townHalls = (towns: [name: string, url: string][]): Source[] =>
+  towns.map(([name, url]) => ({ name: `Ayto. de ${name}`, url, weight: 1.1, official: true }));
 
 /** Single place to personalise the site: sections, sources, weights and keywords. */
 export const SECTIONS: Section[] = [
   {
     id: "venturada",
     title: "Venturada y Sierra Norte",
-    description: "Venturada, sus pueblos vecinos y la Sierra Norte de Madrid",
-    halfLifeHours: 48,
+    description: "Los pueblos de la A-1, de San Agustín del Guadalix a Buitrago del Lozoya",
+    halfLifeHours: 60,
     maxAgeHours: 24 * 21,
+    maxPerSource: 2,
     keywords:
-      /\b(venturada|cotos de monterrey|sierra norte|redueña|cabanillas de la sierra|guadalix|pedrezuela|el molar|el vellón|torrelaguna|la cabrera|lozoyuela|buitrago|navalafuente|valdemanco|bustarviejo|autovía a-1)\b/i,
-    exclude: /fotocasa|idealista|resultados? .*elecciones|elecciones generales|\baemet\b|agencia estatal de meteorología/i,
+      /(?<!\p{L})(venturada|cotos de monterrey|sierra norte|san agustín del? guadalix|guadalix|el molar|pedrezuela|el vellón|el espartal|cabanillas de la sierra|redueña|torrelaguna|navalafuente|bustarviejo|valdemanco|la cabrera|lozoyuela|sieteiglesias|garganta de los montes|buitrago de(l)? lozoya|valle del lozoya|a-1)(?!\p{L})/iu,
+    exclude:
+      /fotocasa|idealista|eleccion(es)?|\baemet\b|agencia estatal de meteorología|el tiempo en|marcador en directo|alineaciones|sofascore|actionnetwork|tarragona/i,
+    demote: /\b(pleno|licitación|anuncio público|bases|bolsa de empleo|recaudación|adjudicación|concesión|explotación)\b/i,
     sources: [
-      { name: "Venturada.org", url: "https://venturada.org/feed/", weight: 1.1 },
+      { name: "Ayto. de Venturada", url: "https://venturada.org/feed/", weight: 1.4, official: true },
+      ...townHalls([
+        ["San Agustín del Guadalix", "https://sanagustindelguadalix.net/feed/"],
+        ["El Molar", "https://elmolar.org/feed/"],
+        ["Guadalix de la Sierra", "https://www.guadalixdelasierra.com/?format=feed&type=rss"],
+        ["Cabanillas de la Sierra", "https://www.cabanillasdelasierra.es/tu-ayuntamiento/ultimas-noticias?format=feed&type=rss"],
+        ["Redueña", "https://www.reduena.com/feed/"],
+        ["Navalafuente", "https://www.navalafuente.org/feed/"],
+        ["Bustarviejo", "https://www.ayuntamientodebustarviejo.org/feed/"],
+        ["Valdemanco", "https://www.valdemanco.org/feed/"],
+        ["La Cabrera", "https://www.lacabrera.es/feed/"],
+        ["Lozoyuela", "https://www.lozoyuela.com/feed/"],
+        ["Buitrago del Lozoya", "https://www.buitrago.org/inicio/actualidad-de-buitrago/?format=feed&type=rss"],
+      ]),
       { name: "Senda Norte", url: "https://www.sendanorte.es/feed/" },
       { name: "Madrid Norte 24 horas", url: "https://www.madridnorte24horas.com/rss/", onlyKeywords: true },
       { name: "Crónica Norte", url: "https://www.cronicanorte.es/feed", onlyKeywords: true },
-      { name: "Google News", url: googleNews("Venturada when:21d"), aggregator: true, onlyKeywords: true, excerpt: false },
+      { name: "Google News (Venturada)", url: googleNews("Venturada when:21d"), aggregator: true, onlyKeywords: true, excerpt: false },
+      {
+        name: "Google News (A-1)",
+        url: googleNews(
+          'Pedrezuela OR "El Vellón" OR Torrelaguna OR "San Agustín del Guadalix" OR "El Molar" OR "Guadalix de la Sierra" OR "Buitrago del Lozoya" when:10d',
+        ),
+        aggregator: true,
+        onlyKeywords: true,
+        excerpt: false,
+        weight: 0.85,
+      },
     ],
   },
   {

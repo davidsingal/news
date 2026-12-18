@@ -21,6 +21,8 @@ export interface Source {
   onlyKeywords?: boolean;
   /** Google News search feed: the real publisher comes in <source>. */
   aggregator?: boolean;
+  /** Town hall feed: its notices are never merged with those of another town. */
+  official?: boolean;
   /** Set to false when the feed description is not a real summary. */
   excerpt?: boolean;
 }
@@ -37,6 +39,10 @@ export interface Section {
   keywords?: RegExp;
   /** Items whose title matches this are dropped. */
   exclude?: RegExp;
+  /** Items whose title matches this rank lower. */
+  demote?: RegExp;
+  /** Most items a single source can have in the section. */
+  maxPerSource?: number;
   sources: Source[];
 }
 
@@ -59,6 +65,7 @@ export interface Article {
   url: string;
   source: string;
   viaGoogleNews: boolean;
+  official: boolean;
   lang: Lang;
   section: SectionId;
   publishedAt: number;

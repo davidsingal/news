@@ -21,7 +21,7 @@ Cada sección se identifica con una bandera del Código Internacional de Señale
 
 | Sección | `id` | Bandera | Antigüedad máxima | Prioriza |
 | --- | --- | --- | --- | --- |
-| Venturada y Sierra Norte | `venturada` | V | 21 días | Venturada y pueblos cercanos |
+| Venturada y Sierra Norte | `venturada` | V | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
 | Tarragona | `tarragona` | T | 5 días | Puerto, amarres, temporales |
 | España | `nacional` | N | 2 días | |
 | Internacional | `internacional` | I | 2 días | |
@@ -45,12 +45,18 @@ Las fuentes de cada una están en `lib/sections.ts`.
 Puntuación dentro de una sección:
 
 ```
-peso de la fuente × frescura × posición en el feed × 1,6 si coincide una palabra clave × cobertura
+peso de la fuente × frescura × posición en el feed × 1,6 si coincide una palabra clave × cobertura × 0,4 si es un trámite
 ```
 
 - **Frescura**: se reduce a la mitad cada cierto número de horas, distinto por sección (`halfLifeHours`).
 - **Posición**: los primeros puestos del feed puntúan más, porque el medio suele poner arriba lo importante.
 - **Cobertura**: +30 % por cada medio adicional que publica la historia, hasta 3.
+
+Reglas propias de Venturada y Sierra Norte:
+
+- Como máximo 2 noticias por fuente, para que ningún ayuntamiento acapare la sección.
+- Los trámites (plenos, licitaciones, bolsas de empleo, recaudación) bajan de posición, pero no se ocultan.
+- Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
 Para las 10 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entra primero una de cada sección; los huecos restantes van a las mejores, con un máximo de 2 por sección.
 
@@ -73,5 +79,4 @@ Para las 10 destacadas, la puntuación se calcula en relación con la mejor noti
 
 ## Sin hacer todavía
 
-- Apuntar el DNS de news.davidsingal.com (Gandi) a Vercel.
 - Resúmenes con IA, búsqueda, guardar o marcar como leído, avisos y tiempo o estado de la mar.
