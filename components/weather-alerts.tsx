@@ -68,7 +68,7 @@ function Unavailable({ url }: { url: string }) {
 
 function Zone({ zone }: { zone: ZoneAlerts }) {
   return (
-    <div className="alert-zone">
+    <div className={zone.ok && zone.alerts.length === 0 ? "alert-zone quiet" : "alert-zone"}>
       <h2>
         <a href={zone.url} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
           {zone.place}

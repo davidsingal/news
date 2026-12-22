@@ -168,3 +168,9 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 - **Lista cerrada de servidores**: con una lista abierta, cualquiera podría gastar la cuota.
 - **Umbral**: `LARGE_IMAGE_BYTES`, en `lib/images.ts`. La foto que abre la página tiene uno más bajo, `LARGE_LEAD_IMAGE_BYTES`, porque de ella depende lo rápida que se percibe. Bajarlo aligera más las páginas y gasta más cuota.
 - **Newsreader sin tamaño óptico**: ahorra 74 KB y la diferencia apenas se aprecia.
+
+## 25. Menos desplazamiento en móvil
+
+**2026-12-22.** La portada medía unas 12 pantallas de móvil y en Tarragona la primera noticia salía tras unos 1.400 píxeles. El menú pasa a ser fijo para cambiar de sección sin volver arriba, la previsión se pliega y los avisos ocupan menos. Los avisos activos y el fin de semana nunca se ocultan, porque son lo que se consulta antes de salir.
+
+Los titulares siguen abriéndose en otra pestaña. Se revisará más adelante.
