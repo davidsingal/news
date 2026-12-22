@@ -113,6 +113,10 @@ main {
   gap: calc(var(--gap) * 1.2) var(--gap);
 }
 
+.highlights.top {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .highlights li:first-child {
   grid-column: 1 / -1;
 }
@@ -177,7 +181,7 @@ main {
   max-width: 62ch;
 }
 
-.card .excerpt {
+:is(.card, .feature) .excerpt {
   display: -webkit-box;
   overflow: hidden;
   font-size: 0.9375rem;
@@ -214,9 +218,24 @@ main {
   margin-top: calc(var(--gap) * 2);
 }
 
-.sections h2 {
+.sections header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--ink);
+}
+
+.see-all {
+  position: relative;
+  flex: none;
+  color: var(--link);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sections h2 {
   font-size: 1.375rem;
   font-weight: 750;
   font-stretch: 88%;
@@ -231,6 +250,33 @@ main {
 .sections li {
   padding-block: 0.85rem;
   border-bottom: 1px solid var(--line);
+}
+
+.feature {
+  display: flex;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature .picture {
+  flex: none;
+  width: 42%;
+  aspect-ratio: 4 / 3;
+  align-self: start;
+}
+
+.feature .body {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature h3 {
+  font-size: 1.25rem;
+  font-weight: 680;
+  font-stretch: 94%;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
 }
 
 .row h3 {
@@ -400,8 +446,7 @@ main {
   font-size: 0.875rem;
 }
 
-.forecast .note,
-.weekend-forecast {
+.forecast .note {
   margin-top: 0.6rem;
   color: var(--muted);
   font-size: 0.875rem;
@@ -413,13 +458,29 @@ main {
 }
 
 .weekend-forecast {
-  padding: 0.6rem 0.75rem;
+  margin-bottom: var(--gap);
+  padding: 0.75rem 1rem;
   background: var(--highlight);
-  color: var(--ink);
 }
 
-.weekend-forecast strong {
+.weekend-forecast h2 {
+  font-size: 1rem;
   font-weight: 700;
+}
+
+.weekend-forecast ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem var(--gap);
+  margin-top: 0.4rem;
+}
+
+.weekend-forecast li > * {
+  display: block;
+}
+
+.weekend-forecast span {
+  font-size: 0.875rem;
 }
 
 .page-footer {
@@ -446,7 +507,8 @@ main {
 }
 
 @media (max-width: 60rem) {
-  .highlights {
+  .highlights,
+  .highlights.top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -484,6 +546,7 @@ main {
   }
 
   .highlights,
+  .highlights.top,
   .sections {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatDay } from "../lib/format.ts";
 import { type ForecastDay, getForecast } from "../lib/forecast.ts";
 
@@ -77,14 +78,24 @@ export async function WeekendForecast() {
   const days = weekend.filter((day, index) => index === 0 || isNextDay(weekend[index - 1]!.date, day.date));
   if (days.length === 0) return null;
   return (
-    <div className="weekend-forecast">
-      {days.map((day) => (
-        <p key={day.date}>
-          <strong>{formatDay(day.date)}:</strong> {day.seaState && `${day.seaState.toLowerCase()}, `}
-          viento {whole(day.windKnots, " kn")} {day.windFrom}, {day.sky.toLowerCase()}, {whole(day.maxTemperature, "°")}
-        </p>
-      ))}
-    </div>
+    <section className="weekend-forecast" aria-labelledby="weekend">
+      <h2 id="weekend">
+        <Link href="/seccion/tarragona">Fin de semana en Tarragona</Link>
+      </h2>
+      <ul>
+        {days.map((day) => (
+          <li key={day.date}>
+            <strong>{formatDay(day.date)}</strong>
+            <span>
+              {day.sky}, {whole(day.maxTemperature, "°")}
+            </span>
+            <span>
+              {day.seaState && `${day.seaState}, `}viento {whole(day.windKnots, " kn")} {day.windFrom}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

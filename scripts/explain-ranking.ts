@@ -1,6 +1,6 @@
 // Shows why each story ranks where it does: `pnpm rank [section]`.
 import { getSectionNews } from "../lib/news.ts";
-import { MAX_HIGHLIGHTS, pickHighlights } from "../lib/rank.ts";
+import { MAX_SECTION_STORIES, pickHighlights } from "../lib/rank.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import type { Article } from "../lib/types.ts";
 
@@ -18,7 +18,7 @@ const line = (article: Article) =>
 
 for (const { section, articles } of all) {
   console.log(`\n${section.title}`);
-  for (const article of articles.slice(0, MAX_HIGHLIGHTS)) console.log(line(article));
+  for (const article of articles.slice(0, MAX_SECTION_STORIES)) console.log(line(article));
 }
 if (!only) {
   console.log("\nDestacadas");

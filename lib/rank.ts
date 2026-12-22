@@ -7,8 +7,10 @@ const MIN_PROMINENCE = 0.65;
 const COVERAGE_BONUS = 0.6;
 const DEFAULT_MAX_PER_SOURCE = 4;
 
-export const MAX_HIGHLIGHTS = 16;
-const MAX_HIGHLIGHTS_PER_SECTION = 3;
+export const MAX_SECTION_STORIES = 16;
+/** One lead and a row of four cards. */
+export const MAX_HIGHLIGHTS = 5;
+const MAX_HIGHLIGHTS_PER_SECTION = 1;
 
 /** The strongest boost and the strongest penalty apply; several boosts never pile up. */
 function applyTopics(title: string, topics: Topic[] = []) {
@@ -129,27 +131,21 @@ function frontPageScore(article: Article, best: number): number {
   return (article.score / best) * (1 + 0.3 * Math.min(article.alsoIn.length, 4)) * (article.image ? 1.15 : 1);
 }
 
-/** One story per section first, then the best of the rest, capped per section. */
+/** The best stories of the day, capped per section. Every section also has its own block below them. */
 export function pickHighlights(sections: Article[][]): Article[] {
-  const ranked = sections.map((articles) => {
-    const best = articles[0]?.score || 1;
-    return articles
-      .map((article) => ({ article, rank: frontPageScore(article, best) }))
-      .sort((a, b) => b.rank - a.rank);
-  });
-  const picked: { article: Article; rank: number }[] = [];
-  const tryPick = (candidate: { article: Article; rank: number }): boolean => {
-    const { article } = candidate;
-    if (picked.length >= MAX_HIGHLIGHTS) return false;
-    if (picked.filter((p) => p.article.section === article.section).length >= MAX_HIGHLIGHTS_PER_SECTION) return false;
+  const ranked = sections
+    .flatMap((articles) => {
+      const best = articles[0]?.score || 1;
+      return articles.map((article) => ({ article, rank: frontPageScore(article, best) }));
+    })
+    .sort((a, b) => b.rank - a.rank);
+  const picked: Article[] = [];
+  for (const { article } of ranked) {
+    if (picked.length >= MAX_HIGHLIGHTS) break;
+    if (picked.filter(({ section }) => section === article.section).length >= MAX_HIGHLIGHTS_PER_SECTION) continue;
     const tokens = titleTokens(article.title);
-    if (picked.some((p) => p.article.url === article.url || sameStory(titleTokens(p.article.title), tokens))) {
-      return false;
-    }
-    picked.push(candidate);
-    return true;
-  };
-  for (const candidates of ranked) candidates.some(tryPick);
-  for (const candidate of ranked.flat().sort((a, b) => b.rank - a.rank)) tryPick(candidate);
-  return picked.sort((a, b) => b.rank - a.rank).map(({ article }) => article);
+    if (picked.some((p) => p.url === article.url || sameStory(titleTokens(p.title), tokens))) continue;
+    picked.push(article);
+  }
+  return picked;
 }
