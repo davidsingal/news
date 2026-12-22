@@ -34,7 +34,7 @@ Las fuentes de cada una están en `lib/sections.ts`.
 
 ## Cada noticia
 
-- El titular y el nombre del medio enlazan a la noticia original, en otra pestaña.
+- El titular enlaza a la noticia original, en otra pestaña. Los lectores de pantalla lo avisan.
 - Si varios medios cubren la misma historia, sale una vez y «También en» enlaza a los demás.
 - Si llega por Google News se indica «vía Google News». El enlace pasa por Google antes de abrir el medio.
 - Se avisa cuando está en catalán o en inglés. No se traduce.
@@ -98,6 +98,21 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 - `vercel schedules invoke refresh-news` lanza una lectura a mano, por ejemplo tras añadir una fuente. Cambiar pesos o temas no la necesita: basta con desplegar.
 - Sin almacén, como en local, se leen los feeds en directo. Las URL de prueba leen el archivo de producción y no pueden cambiarlo, salvo que `SNAPSHOT_PATH` les asigne uno propio.
 
+## Fotos
+
+- Una foto de más de 200 KB, o de peso desconocido, se sirve reducida y en formato AVIF desde la propia web, con 480 o 1080 píxeles de ancho. Las demás se cargan del medio tal cual.
+- El peso se consulta en la lectura programada, sin descargar la foto, y se guarda con las noticias. Las fotos ya medidas no se vuelven a consultar.
+- Solo se reducen las de los servidores de `IMAGE_HOSTS`, en `lib/images.ts`. Si hay fotos grandes de otro servidor, la lectura lo anota en el registro.
+- Si la copia reducida falla, se carga la original. Si esta también falla, queda el nombre de la sección.
+- Se descartan los emojis de WordPress y las imágenes genéricas que algunos medios envían cuando no hay foto.
+
+## Accesibilidad
+
+- El menú marca la sección actual, también para lectores de pantalla.
+- Cada página tiene un solo H1 y los titulares siguen el orden de niveles.
+- El texto tiene contraste suficiente en claro y en oscuro, y los enlaces sueltos miden al menos 24 px de alto.
+- Los avisos de AEMET se anuncian cuando cambian, no en cada consulta.
+
 ## Publicación
 
 - `main` se publica en producción y cada rama subida a GitHub recibe una URL de prueba.
@@ -107,7 +122,7 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 - La web pide a los buscadores que no la indexen, pero cualquiera con la dirección puede verla.
 - Sin cookies, analítica ni cuentas.
-- Las fotos se cargan desde los servidores de cada medio, que por tanto ven la IP del visitante.
+- Las fotos que no se reducen se cargan desde los servidores de cada medio, que por tanto ven la IP del visitante.
 
 ## Sin hacer todavía
 

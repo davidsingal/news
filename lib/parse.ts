@@ -15,6 +15,8 @@ const parser = new XMLParser({
 });
 
 const TRACKERS = /imrworldwide|doubleclick|feedburner|scorecardresearch|\/pixel\b/i;
+/** Emoji that WordPress inserts as images, and the "not found" picture of some publishers. */
+const NOT_A_PHOTO = /\/\/s\.w\.org\/|\/(404|default)\.(jpe?g|png|webp|gif)\b/i;
 /** Footer that WordPress appends to every feed summary. */
 const WORDPRESS_FOOTER = /\s*(La entrada .+ se publicó primero en|The post .+ (appeared )?first (appeared )?on) .+$/;
 
@@ -72,13 +74,13 @@ function image(item: Node, base: string): string | undefined {
     const kind = `${attr(node, "type")} ${attr(node, "medium")}`;
     return !/video|audio/.test(kind) && !/\.(mp4|mp3|m3u8)(\?|$)/i.test(attr(node, "url"));
   });
-  let raw = candidates.map((node) => attr(node, "url")).find(Boolean);
+  let raw = candidates.map((node) => attr(node, "url")).find((src) => src && !NOT_A_PHOTO.test(src));
   if (!raw) {
     const html = text(item["content:encoded"]) || text(item.content) || text(item.description);
     const markup = html.includes("<img") ? html : decodeHTML(html);
     raw = [...markup.matchAll(/<img\b[^>]*?\ssrc=["']([^"']+)["']/gi)]
       .map((match) => match[1]!)
-      .find((src) => !TRACKERS.test(src));
+      .find((src) => !TRACKERS.test(src) && !NOT_A_PHOTO.test(src));
   }
   const url = raw ? safeUrl(raw, base) : undefined;
   return (

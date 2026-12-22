@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSectionNews } from "../lib/news.ts";
 import { SECTIONS } from "../lib/sections.ts";
-import { buildSnapshot, parseSnapshot, refreshSnapshot } from "../lib/snapshot.ts";
+import { refreshSnapshot } from "../lib/refresh.ts";
+import { buildSnapshot, parseSnapshot } from "../lib/snapshot.ts";
 import type { RawItem, Source } from "../lib/types.ts";
 
 const HOUR = 3_600_000;

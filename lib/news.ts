@@ -1,4 +1,5 @@
-import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
+import { shouldResize } from "./images.ts";
+import { limitPerSource, MAX_SECTION_STORIES, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
 import { getSnapshot, type Snapshot } from "./snapshot.ts";
 import type { Article, Section } from "./types.ts";
@@ -14,7 +15,7 @@ export interface SectionNews {
 }
 
 /** Ages count from the refresh, so every page shows the same order until the next one. */
-export function buildSectionNews(section: Section, { refreshedAt, sources }: Snapshot): SectionNews {
+export function buildSectionNews(section: Section, { refreshedAt, sources, imageSizes }: Snapshot): SectionNews {
   const failedSources: string[] = [];
   const savedSources: string[] = [];
   const articles = section.sources.flatMap((source) => {
@@ -28,7 +29,9 @@ export function buildSectionNews(section: Section, { refreshedAt, sources }: Sna
   });
   return {
     section,
-    articles: limitPerSource(mergeStories(articles), section.maxPerSource),
+    articles: limitPerSource(mergeStories(articles), section.maxPerSource).map((article) =>
+      article.image && shouldResize(article.image, imageSizes) ? { ...article, resizeImage: true } : article,
+    ),
     failedSources,
     savedSources,
     refreshedAt,
@@ -44,6 +47,14 @@ export function assertNotEmpty(total: number): void {
   if (total === 0 && process.env.NEXT_PHASE !== "phase-production-build") {
     throw new Error("No source returned news");
   }
+}
+
+/** The photos that the pages can show, which are the only ones worth measuring. */
+export function shownImages(snapshot: Snapshot): string[] {
+  const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot).articles);
+  return [...pickHighlights(sections), ...sections.flatMap((articles) => articles.slice(0, MAX_SECTION_STORIES))].flatMap(
+    ({ image }) => image ?? [],
+  );
 }
 
 export async function getFrontPage() {

@@ -159,3 +159,12 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 - **Tarea privada**: no tiene URL pública ni secreto que guardar.
 - **Red de seguridad**: las páginas se rehacen al recibir visitas cada 6 horas, o cada hora si llevan el tiempo del mar, sin leer los feeds. No es cada hora en todas para no gastar las 10.000 lecturas mensuales del plan gratuito de Blob.
 - **Sin reintentos**: Vercel no repite una lectura fallida; se conserva la anterior hasta la siguiente.
+
+## 24. Reducir solo las fotos grandes
+
+**2026-12-22.** Las fotos eran 3,2 de los 3,5 MB de la portada en móvil, y la principal pesaba 1,35 MB. De las 91 fotos del sitio, 33 superaban los 200 KB y sumaban el 84 % del peso, así que solo se reducen esas.
+
+- **Cuota**: el plan Hobby de Vercel incluye 5.000 transformaciones al mes. Con dos anchos, un solo formato y unas 40 fotos grandes nuevas al día serían unas 2.400. Si se agota, Vercel no cobra: da error y la web carga la original.
+- **Lista cerrada de servidores**: con una lista abierta, cualquiera podría gastar la cuota.
+- **Umbral**: `LARGE_IMAGE_BYTES`, en `lib/images.ts`. Bajarlo aligera más las páginas y gasta más cuota.
+- **Newsreader sin tamaño óptico**: ahorra 74 KB y la diferencia apenas se aprecia.

@@ -14,9 +14,9 @@ const STORIES_PER_SECTION = 4;
 function Columns({ articles }: { articles: Article[] }) {
   return (
     <ul className="columns ruled">
-      {articles.slice(0, STORIES_PER_SECTION).map((article) => (
+      {articles.slice(0, STORIES_PER_SECTION).map((article, index) => (
         <li key={article.url}>
-          <Story article={article} variant="card" />
+          <Story article={article} variant="card" heading="h3" opening={index === 0} />
         </li>
       ))}
     </ul>
@@ -30,13 +30,13 @@ function Feature({ articles }: { articles: Article[] }) {
   if (!feature) return null;
   return (
     <div className="split ruled">
-      <Story article={feature} variant="feature" />
+      <Story article={feature} variant="feature" heading="h3" />
       <ul>
         {shown
           .filter((article) => article !== feature)
           .map((article) => (
             <li key={article.url}>
-              <Story article={article} variant="row" />
+              <Story article={article} variant="row" heading="h3" />
             </li>
           ))}
       </ul>
@@ -57,7 +57,7 @@ export default async function FrontPage() {
       <ol className="front ruled">
         {highlights.map((article, index) => (
           <li key={article.url}>
-            <Story article={article} variant={index === 0 ? "lead" : "card"} showSection />
+            <Story article={article} variant={index === 0 ? "lead" : "card"} heading="h2" showSection />
           </li>
         ))}
       </ol>
