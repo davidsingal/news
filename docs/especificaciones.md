@@ -88,6 +88,8 @@ peso de la fuente × frescura × posición × temas × cobertura
 
 **Repetidas**: dos noticias de una sección se unen si sus titulares comparten suficientes palabras. No cuentan los años ni las palabras que ese día aparecen en muchos titulares de la sección. Ante la duda no se unen, porque unir dos noticias distintas oculta una. `pnpm measure:stories` lo mide con parejas reales revisadas a mano.
 
+**Con ayuda de Claude**: después de cada lectura, una tarea programada revisa las 40 mejores noticias de cada sección. Une las repetidas, también entre idiomas y secciones, y etiqueta las que no son noticias corrientes: servicio ×1,3, opinión ×0,5, directo ×0,4, relleno ×0,2 y ajena a la sección ×0,1. La etiqueta actúa como un tema más. Una historia presente en varias secciones sale solo donde mejor puntúa. Claude no pone puntuaciones.
+
 Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
 `pnpm rank` muestra la puntuación, los medios unidos y los temas de cada noticia en directo. `pnpm rank venturada` lo limita a una sección.
@@ -96,7 +98,8 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 ## Actualización y fallos
 
-- Las noticias se leen tres veces al día: a las 6:45, 13:45 y 19:45, hora de Madrid. Vercel puede retrasar cada lectura hasta 15 minutos.
+- Las noticias se leen tres veces al día: a las 6:05, 13:05 y 19:05, hora de Madrid. A las 6:27, 13:27 y 19:27 las revisa Claude, y a las 7:00, 14:00 y 20:00 se publica esa revisión. Vercel puede retrasar cada paso suyo hasta 15 minutos.
+- Si Claude no responde a tiempo, se mantiene lo ya revisado y las noticias nuevas se ordenan solo con reglas.
 - El resultado se guarda en un archivo privado de Vercel Blob y las páginas se rehacen a partir de él. Las visitas no consultan los feeds. El pie muestra la hora de la lectura.
 - Una fuente falla si da error o tarda más de 15 segundos. Entonces conserva sus noticias anteriores hasta 48 horas, y el pie de página lo indica.
 - Si no tiene noticias guardadas, la fuente se omite y el pie también la nombra. La antigüedad máxima de cada sección se aplica igual a las noticias guardadas.

@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "rank": "node scripts/explain-ranking.ts",
+    "stories": "node scripts/stories.ts",
     "measure:stories": "node scripts/measure-stories.ts",
     "check:feeds": "node scripts/check-feeds.ts"
   },

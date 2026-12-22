@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildSectionNews } from "../lib/news.ts";
+import { buildNews } from "../lib/news.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import { refreshSnapshot } from "../lib/refresh.ts";
 import { buildSnapshot, parseSnapshot } from "../lib/snapshot.ts";
@@ -63,14 +63,14 @@ it("does not let a preview replace the production snapshot", async () => {
 
 it("tells apart sources with previous items and sources with none", () => {
   const section = { ...SECTIONS[0]!, sources: [a, b, source("c")], exclude: undefined };
-  const news = buildSectionNews(section, {
+  const [news] = buildNews([section], {
     refreshedAt: NOW,
     sources: {
       [a.url]: { items: [item("Primera noticia")], fetchedAt: NOW },
       [b.url]: { items: [item("Otra distinta")], fetchedAt: NOW - HOUR },
     },
   });
-  expect(news.articles).toHaveLength(2);
-  expect(news.savedSources).toEqual(["b"]);
-  expect(news.failedSources).toEqual(["c"]);
+  expect(news!.articles).toHaveLength(2);
+  expect(news!.savedSources).toEqual(["b"]);
+  expect(news!.failedSources).toEqual(["c"]);
 });

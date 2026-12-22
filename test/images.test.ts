@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { LARGE_IMAGE_BYTES, LARGE_LEAD_IMAGE_BYTES, measureImages, shouldResize, unlistedHosts } from "../lib/images.ts";
-import { buildSectionNews, shownImages } from "../lib/news.ts";
+import { buildNews, shownImages } from "../lib/news.ts";
 import { SECTIONS } from "../lib/sections.ts";
 
 const LISTED = "https://venturada.org/a.jpg";
@@ -42,7 +42,7 @@ it("marks the heavy photos of a section", () => {
   ];
   const snapshot = { refreshedAt: now, sources: { [url]: { items, fetchedAt: now } }, imageSizes: { [LISTED]: null } };
   expect(new Set(shownImages(snapshot))).toEqual(new Set([LISTED, UNLISTED]));
-  const { articles } = buildSectionNews(section, snapshot);
+  const { articles } = buildNews([section], snapshot)[0]!;
   expect(articles.map(({ image, resizeImage }) => [image, resizeImage ?? false])).toEqual([
     [LISTED, true],
     [UNLISTED, false],
