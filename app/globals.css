@@ -87,7 +87,7 @@ h3,
 .today,
 .section-label,
 .meta,
-.also,
+.sources,
 .see-all,
 .level,
 .page-footer {
@@ -311,24 +311,69 @@ main {
   margin-top: 0.5rem;
 }
 
-.meta,
-.also {
+.meta {
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
-.source,
-.also a {
+.source {
   color: var(--ink);
   font-weight: 650;
 }
 
-/* At least 24px high, to be easy to tap. */
-.also a {
-  display: inline-block;
-  padding-block: 0.2rem;
+/* The headline of a story with several publishers opens the list of them. */
+.story :is(h2, h3) button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
 }
 
+.story button::after {
+  content: "";
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-left: 0.4em;
+  border: solid currentColor;
+  border-width: 0 0.09em 0.09em 0;
+  transform: translateY(-0.3em) rotate(45deg);
+}
+
+.story button[aria-expanded="true"]::after {
+  transform: translateY(-0.1em) rotate(225deg);
+}
+
+.sources {
+  margin-block: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.sources li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sources a {
+  display: block;
+}
+
+.sources strong {
+  display: block;
+}
+
+.sources small {
+  margin-right: 0.7rem;
+  color: var(--muted);
+}
+
+/* At least 24px high, to be easy to tap. */
 :is(.alerts, .weekend-forecast) h2 a {
   padding-block: 0.15rem;
 }
@@ -844,6 +889,16 @@ main {
   }
 
   .days button {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .sources[hidden] {
+    display: block;
+  }
+
+  .story button::after {
     display: none;
   }
 }

@@ -4,6 +4,8 @@ import { SECTIONS } from "../lib/sections.ts";
 import type { Article, RawItem, Section, SectionId } from "../lib/types.ts";
 import { measure } from "./measure.ts";
 
+const publisher = (name: string) => ({ name, url: "", title: "", lang: "es" as const, viaGoogleNews: false });
+
 const NOW = Date.UTC(2026, 11, 17, 12);
 const HOUR = 3_600_000;
 
@@ -191,12 +193,12 @@ describe("pickHighlights", () => {
 
   it("does not favour the sections that come first", () => {
     const last = full.at(-1)!;
-    const covered = { ...last[0]!, alsoIn: [{ name: "B", url: "" }] };
+    const covered = { ...last[0]!, alsoIn: [publisher("B")] };
     expect(pickHighlights([...full.slice(0, -1), [covered, ...last.slice(1)]])[0]?.title).toBe(covered.title);
   });
 
   it("opens with the story most publishers carry", () => {
-    const big = { ...article("Gran noticia nacional", 0.5), alsoIn: [1, 2, 3].map((n) => ({ name: `${n}`, url: "" })) };
+    const big = { ...article("Gran noticia nacional", 0.5), alsoIn: [1, 2, 3].map((n) => publisher(`${n}`)) };
     expect(pickHighlights([[article("Agenda local", 2, "venturada")], [big]])[0]?.title).toBe(big.title);
   });
 

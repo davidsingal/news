@@ -213,3 +213,15 @@ Esa lista es más fácil que la real, porque son 108 titulares elegidos por tene
 ## 28. Dos lecturas al día en lugar de tres
 
 **2026-12-22.** Cambia los horarios de las decisiones 23 y 27. Se quita la lectura del mediodía para gastar menos del plan de Claude y de la cuota mensual de imágenes de Vercel. A cambio, entre las 7:00 y las 20:00 no entran noticias nuevas.
+
+## 29. Textos propios solo donde aportan
+
+**2026-12-22.** Sustituye la regla de no traducir. Con varios medios, un texto propio reúne lo que cuenta cada uno. Con uno solo en otro idioma, basta con traducir. Con uno solo en español, reescribirlo no añade nada y puede introducir errores.
+
+- **Sin leer los artículos**: solo se usan los feeds. Se probaron 72 enlaces y fallaban sobre todo El País, El Mundo, ABC y La Vanguardia, por muros de pago o bloqueos.
+- **Desplegable en lugar de «También en»**: con un texto propio, ningún medio es el autor del titular, así que se elige cuál abrir.
+- **La tarea recibe el snapshot entero**: así ordena las noticias con el mismo código que la web y escribe solo las visibles. Son noticias públicas y no hay claves en él.
+- **Dos subidas**: primero la revisión y luego los textos. Si Claude agota su tiempo o su límite, la revisión ya está a salvo.
+- **Comprobar cifras, no significado**: el código detecta una cifra inventada, pero no una frase mal entendida. Por eso el pie lo avisa.
+
+Medido con Claude Haiku 5.5 y las noticias de ese día: 59 textos, 58 y 59 válidos al primer intento con esfuerzo bajo y medio, en 4 y 5 minutos. Esos 59 son el primer día; después solo se escriben los nuevos.

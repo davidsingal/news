@@ -2,6 +2,7 @@ import { BlobNotFoundError, get, put } from "@vercel/blob";
 import { fetchFeed } from "./feeds.ts";
 import type { ImageSizes } from "./images.ts";
 import type { Judgement } from "./judgement.ts";
+import type { StoryText } from "./texts.ts";
 import type { RawItem, Source } from "./types.ts";
 
 /** A source that fails keeps its previous items for this long. */
@@ -22,6 +23,8 @@ export interface Snapshot {
   imageSizes?: ImageSizes;
   /** Repeated stories and kinds of item, judged by the scheduled task of Claude. */
   judgement?: Judgement;
+  /** Also written by that task. */
+  texts?: StoryText[];
 }
 
 type Load = (source: Source) => Promise<RawItem[]>;
