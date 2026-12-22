@@ -174,3 +174,20 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 **2026-12-22.** La portada medía unas 12 pantallas de móvil y en Tarragona la primera noticia salía tras unos 1.400 píxeles. El menú pasa a ser fijo para cambiar de sección sin volver arriba, la previsión se pliega y los avisos ocupan menos. Los avisos activos y el fin de semana nunca se ocultan, porque son lo que se consulta antes de salir.
 
 Los titulares siguen abriéndose en otra pestaña. Se revisará más adelante.
+
+## 26. Unir menos noticias, pero sin equivocarse
+
+**2026-12-22.** Primera fase para evitar repetidas, todavía sin IA. Se midió con 66 parejas de titulares reales revisadas a mano: 35 repetidas, 25 distintas y 6 dudosas, que no puntúan.
+
+| | Repetidas detectadas | Uniones erróneas |
+| --- | --- | --- |
+| Antes | 17 de 35 | 2 |
+| Ahora | 19 de 35 | 0 |
+
+- **Palabras del tema del día**: el día del indulto al ex fiscal general, «Gobierno», «fiscal» y «general» bastaban para unir noticias distintas. Ahora no cuentan las que aparecen en 6 titulares o más y en al menos el 4 % de la sección. A cambio, se escapan algunas repetidas sobre ese tema.
+- **Techo de las reglas**: las que faltan están en otro idioma, en otra sección o contadas con otras palabras. Quedan para la siguiente fase, con IA.
+- **Límite por fuente progresivo**: antes, lo que excedía el límite iba al final, detrás de noticias mucho peores. Ahora cada una vale la mitad que la anterior.
+- **Relleno**: bajan las felicitaciones de los ayuntamientos y los directos.
+- **Criterio**: el mismo hecho, o su actualización, es una historia. Opinión, cronologías y hechos distintos de un mismo asunto, no.
+
+Las reglas se ajustaron con esas mismas parejas, así que el resultado con otros titulares puede ser peor. Los titulares están en `test/fixtures/stories.ts`.

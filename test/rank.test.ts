@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { limitPerSource, mergeStories, pickHighlights, toArticles } from "../lib/rank.ts";
+import { groupStories, limitPerSource, mergeStories, pickHighlights, toArticles } from "../lib/rank.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import type { Article, RawItem, Section, SectionId } from "../lib/types.ts";
+import { measure } from "./measure.ts";
 
 const NOW = Date.UTC(2026, 11, 17, 12);
 const HOUR = 3_600_000;
@@ -84,9 +85,44 @@ it("never merges notices of different town halls", () => {
   expect(mergeStories([notice("A"), { ...notice("B"), official: false }])).toHaveLength(1);
 });
 
-it("moves what exceeds the limit of a source to the end", () => {
-  const items = [article("uno", 3), article("dos", 2), article("tres", 1, "nacional", "B")];
-  expect(limitPerSource(items, 1).map((a) => a.title)).toEqual(["uno", "tres", "dos"]);
+describe("limitPerSource", () => {
+  const titles = (items: Article[]) => limitPerSource(items, 1).map(({ title }) => title);
+
+  it("lets another source go before what exceeds the limit", () => {
+    expect(titles([article("uno", 3), article("dos", 2), article("tres", 1.5, "nacional", "B")])).toEqual(["uno", "tres", "dos"]);
+  });
+
+  it("keeps a strong item ahead of a much weaker one of another source", () => {
+    expect(titles([article("uno", 3), article("dos", 2), article("tres", 0.4, "nacional", "B")])).toEqual(["uno", "dos", "tres"]);
+  });
+});
+
+describe("grouping of real headlines", () => {
+  const { found, missed, wrong } = measure();
+
+  it("never merges different stories", () => {
+    expect(wrong).toEqual([]);
+  });
+
+  it("finds at least as many repeated stories as when the rules were tuned", () => {
+    expect(found.length).toBeGreaterThanOrEqual(19);
+    expect(found.length + missed.length).toBe(35);
+  });
+});
+
+it("ignores the words of the topic of the day", () => {
+  const topic = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis"].map((name) =>
+    article(`${name} opina del indulto al fiscal general del Gobierno`, 1),
+  );
+  expect(groupStories(topic)).toHaveLength(6);
+});
+
+it("lowers greetings and live blogs", () => {
+  const labels = (id: SectionId, title: string) =>
+    SECTIONS.find((s) => s.id === id)!.topics!.filter(({ match }) => match.test(title)).map(({ label }) => label);
+  expect(labels("venturada", "¡Feliz Navidad, Redueña!")).toEqual(["felicitaciones"]);
+  expect(labels("venturada", "Programación de Navidad")).toEqual([]);
+  expect(labels("nacional", "Última hora sobre la actualidad política, en directo")).toEqual(["directos"]);
 });
 
 describe("topics", () => {

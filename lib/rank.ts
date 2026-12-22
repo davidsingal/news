@@ -6,6 +6,7 @@ const FUTURE_TOLERANCE = 2 * HOUR;
 const MIN_PROMINENCE = 0.65;
 const COVERAGE_BONUS = 0.6;
 const DEFAULT_MAX_PER_SOURCE = 4;
+const REPEATED_SOURCE_FACTOR = 0.5;
 
 export const MAX_SECTION_STORIES = 16;
 /** One lead and a row of four cards. */
@@ -72,54 +73,79 @@ export function titleTokens(title: string): Set<string> {
   return new Set((words ?? []).filter((word) => (word.length > 2 || /^\d+$/.test(word)) && !STOPWORDS.has(word)));
 }
 
-function sameStory(a: Set<string>, b: Set<string>): boolean {
-  let shared = 0;
-  for (const token of a) if (b.has(token)) shared++;
-  const smaller = Math.min(a.size, b.size);
+/** Titles that must share a word before it stops telling stories apart, in number and in proportion. */
+const COMMON_MIN_TITLES = 6;
+const COMMON_SHARE = 0.04;
+const YEAR = /^20\d\d$/;
+
+/** Words of the topic of the day, such as "indulto": sharing them does not make two items the same story. */
+function commonWords(titles: Set<string>[]): Set<string> {
+  const counts = new Map<string, number>();
+  for (const tokens of titles) for (const token of tokens) counts.set(token, (counts.get(token) ?? 0) + 1);
+  const min = Math.max(COMMON_MIN_TITLES, titles.length * COMMON_SHARE);
+  return new Set([...counts].filter(([, count]) => count >= min).map(([token]) => token));
+}
+
+/** Prefers to miss a repeated story over merging two different ones, which would hide one of them. */
+function sameStory(a: Set<string>, b: Set<string>, common: Set<string> = new Set()): boolean {
+  const shared = [...a].filter((token) => b.has(token));
+  const telling = shared.filter((token) => !common.has(token) && !YEAR.test(token)).length;
+  const overlap = shared.length / Math.min(a.size, b.size);
   return (
-    (shared >= 4 && shared / smaller >= 0.55) ||
-    (shared >= 3 && shared === smaller) ||
-    (shared >= 2 && shared === a.size && shared === b.size)
+    (telling >= 5 && overlap >= 0.5) ||
+    (telling >= 3 && shared.length >= 4 && overlap >= 0.55) ||
+    (telling >= 2 && shared.length >= 3 && overlap === 1) ||
+    (telling >= 2 && shared.length === a.size && shared.length === b.size)
   );
 }
 
-/** Groups items about the same story. The best one wins and links to the rest. */
-export function mergeStories(articles: Article[]): Article[] {
-  const groups: { lead: Article; tokens: Set<string> }[] = [];
-  for (const article of articles.toSorted((a, b) => b.score - a.score)) {
-    const tokens = titleTokens(article.title);
-    const group = groups.find(
-      (g) =>
-        g.lead.url === article.url ||
-        // Every town publishes its own "Programación de Navidad".
-        (!(g.lead.official && article.official && g.lead.source !== article.source) && sameStory(g.tokens, tokens)),
-    );
-    if (!group) {
-      groups.push({ lead: { ...article, alsoIn: [...article.alsoIn] }, tokens });
-      continue;
-    }
-    const { lead } = group;
-    const known = lead.source === article.source || lead.alsoIn.some((other) => other.name === article.source);
-    if (!known) lead.alsoIn.push({ name: article.source, url: article.url });
-    lead.image ??= article.image;
+/** Groups items about the same story, best first. The best item of each group leads it. */
+export function groupStories(articles: Article[]): Article[][] {
+  const sorted = articles.toSorted((a, b) => b.score - a.score).map((article) => ({ article, tokens: titleTokens(article.title) }));
+  const common = commonWords(sorted.map(({ tokens }) => tokens));
+  const groups: { items: Article[]; tokens: Set<string> }[] = [];
+  for (const { article, tokens } of sorted) {
+    const group = groups.find(({ items, tokens: leadTokens }) => {
+      const lead = items[0]!;
+      if (lead.url === article.url) return true;
+      // Every town publishes its own "Programación de Navidad".
+      if (lead.official && article.official && lead.source !== article.source) return false;
+      return sameStory(leadTokens, tokens, common);
+    });
+    if (group) group.items.push(article);
+    else groups.push({ items: [article], tokens });
   }
-  // A story several publishers carry matters more.
-  return groups
-    .map(({ lead }) => ({ ...lead, score: lead.score * (1 + COVERAGE_BONUS * Math.min(lead.alsoIn.length, 3)) }))
+  return groups.map(({ items }) => items);
+}
+
+/** One article per story: the best one, which links to the other publishers. */
+export function mergeStories(articles: Article[]): Article[] {
+  return groupStories(articles)
+    .map(([lead, ...others]) => {
+      const merged: Article = { ...lead!, alsoIn: [...lead!.alsoIn] };
+      for (const { source, url, image } of others) {
+        const known = merged.source === source || merged.alsoIn.some(({ name }) => name === source);
+        if (!known) merged.alsoIn.push({ name: source, url });
+        merged.image ??= image;
+      }
+      // A story several publishers carry matters more.
+      merged.score *= 1 + COVERAGE_BONUS * Math.min(merged.alsoIn.length, 3);
+      return merged;
+    })
     .sort((a, b) => b.score - a.score);
 }
 
-/** Expects articles sorted by score. What exceeds the limit goes last, so a section is never left short. */
+/** Every item of a source beyond the limit scores a bit less than the one before, so no source takes over a section. */
 export function limitPerSource(articles: Article[], max = DEFAULT_MAX_PER_SOURCE): Article[] {
   const counts = new Map<string, number>();
-  const first: Article[] = [];
-  const overflow: Article[] = [];
-  for (const article of articles) {
-    const count = (counts.get(article.source) ?? 0) + 1;
-    counts.set(article.source, count);
-    (count <= max ? first : overflow).push(article);
-  }
-  return [...first, ...overflow];
+  return articles
+    .toSorted((a, b) => b.score - a.score)
+    .map((article) => {
+      const count = (counts.get(article.source) ?? 0) + 1;
+      counts.set(article.source, count);
+      return count > max ? { ...article, score: article.score * REPEATED_SOURCE_FACTOR ** (count - max) } : article;
+    })
+    .sort((a, b) => b.score - a.score);
 }
 
 /**

@@ -49,7 +49,7 @@ export interface Section {
   /** Items whose title matches this are dropped. */
   exclude?: RegExp;
   topics?: Topic[];
-  /** Items a single source can have before the rest of the sources go first. */
+  /** Items a single source can have before the next ones start to lose score. */
   maxPerSource?: number;
   sources: Source[];
 }

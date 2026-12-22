@@ -13,6 +13,7 @@ const line = (article: Article) =>
     `${Math.round((Date.now() - article.publishedAt) / 3_600_000)}h`.padStart(4),
     `x${article.alsoIn.length + 1}`,
     `${article.source} | ${article.title.slice(0, 90)}`,
+    article.alsoIn.length > 0 ? `(+ ${article.alsoIn.map(({ name }) => name).join(", ")})` : "",
     article.topics.length > 0 ? `[${article.topics.join(", ")}]` : "",
   ].join("  ");
 
