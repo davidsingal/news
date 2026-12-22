@@ -3,6 +3,7 @@ import { type Candidate, dropRepeatedAcrossSections, selectCandidates, storyKeys
 import { coverageFactor, limitPerSource, MAX_SECTION_STORIES, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
 import { getSnapshot, type Snapshot } from "./snapshot.ts";
+import { addTexts, type PendingStory, selectPending } from "./texts.ts";
 import type { Article, Section } from "./types.ts";
 
 export interface SectionNews {
@@ -50,7 +51,10 @@ export function buildNews(sections: Section[], snapshot: Snapshot): SectionNews[
   const articles = dropRepeatedAcrossSections(merged.map((news) => news.articles), coverageFactor);
   return merged.map((news, index) => ({
     ...news,
-    articles: markHeavyImages(limitPerSource(articles[index]!, news.section.maxPerSource), snapshot.imageSizes),
+    articles: addTexts(
+      markHeavyImages(limitPerSource(articles[index]!, news.section.maxPerSource), snapshot.imageSizes),
+      snapshot.texts,
+    ),
     refreshedAt: snapshot.refreshedAt,
   }));
 }
@@ -71,6 +75,12 @@ export function knownItems({ refreshedAt, sources }: Snapshot): Map<string, Arti
 
 export const getCandidates = (snapshot: Snapshot): Candidate[] =>
   selectCandidates(buildNews(SECTIONS, snapshot).map(({ articles }) => articles), snapshot.judgement);
+
+export const getPending = (snapshot: Snapshot): PendingStory[] =>
+  selectPending(
+    buildNews(SECTIONS, snapshot).flatMap(({ articles }) => articles.slice(0, MAX_SECTION_STORIES)),
+    snapshot.texts,
+  );
 
 /** Throwing during revalidation makes Next.js keep serving the last good page. */
 export function assertNotEmpty(total: number): void {

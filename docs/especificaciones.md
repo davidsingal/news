@@ -39,10 +39,26 @@ Las fuentes de cada una están en `lib/sections.ts`.
 ## Cada noticia
 
 - El titular enlaza a la noticia original, en otra pestaña. Los lectores de pantalla lo avisan.
-- Si varios medios cubren la misma historia, sale una vez y «También en» enlaza a los demás.
+- Si varios medios cubren la misma historia, sale una vez. El titular despliega entonces la lista de medios, con el titular original y el idioma de cada uno, para elegir cuál abrir. Sin JavaScript la lista está siempre a la vista.
+- Dos medios que enlazan a la misma página, como GitHub Blog y Lobsters, cuentan como una sola fuente.
 - Si llega por Google News se indica «vía Google News». El enlace pasa por Google antes de abrir el medio.
-- Se avisa cuando está en catalán o en inglés. No se traduce.
+- Se avisa cuando el original está en catalán o en inglés.
 - Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye. Si no hay foto o no carga, su hueco muestra el nombre de la sección en grande.
+
+### Textos en español
+
+Claude escribe solo donde aporta algo:
+
+| Noticia | Titular y resumen |
+| --- | --- |
+| Varios medios | Propios, a partir de 5 medios como máximo: titular de hasta 90 caracteres y resumen de hasta 240 |
+| Un medio en catalán o inglés | Traducidos, sin reescribir |
+| Un medio en español | Los del medio |
+
+- Solo usa los titulares y resúmenes de los feeds. Si ninguno trae resumen, no se escribe.
+- La web rechaza un texto demasiado largo, con enlaces o HTML, o con una cifra que no esté en sus fuentes. En su lugar se ve el titular original.
+- Se escriben los de las 16 noticias visibles de cada sección. Un texto se conserva mientras no cambien sus fuentes. Para rehacerlos todos, se sube `VERSION` en `lib/texts.ts`.
+- El pie avisa de que los escribe una IA y pueden tener errores.
 
 ## Avisos de AEMET
 
@@ -98,8 +114,8 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 ## Actualización y fallos
 
-- Las noticias se leen dos veces al día: a las 6:05 y 19:05, hora de Madrid. A las 6:27 y 19:27 las revisa Claude, y a las 7:00 y 20:00 se publica esa revisión. Vercel puede retrasar cada paso suyo hasta 15 minutos.
-- Si Claude no responde a tiempo, se mantiene lo ya revisado y las noticias nuevas se ordenan solo con reglas.
+- Las noticias se leen dos veces al día: a las 6:05 y 19:05, hora de Madrid. A las 6:27 y 19:27 Claude las revisa y escribe los textos que faltan, y a las 7:00 y 20:00 se publica esa revisión. Vercel puede retrasar cada paso suyo hasta 15 minutos.
+- Si Claude no responde a tiempo, se mantiene lo ya revisado y escrito. Las noticias nuevas se ordenan solo con reglas y muestran su titular original.
 - El resultado se guarda en un archivo privado de Vercel Blob y las páginas se rehacen a partir de él. Las visitas no consultan los feeds. El pie muestra la hora de la lectura.
 - Una fuente falla si da error o tarda más de 15 segundos. Entonces conserva sus noticias anteriores hasta 48 horas, y el pie de página lo indica.
 - Si no tiene noticias guardadas, la fuente se omite y el pie también la nombra. La antigüedad máxima de cada sección se aplica igual a las noticias guardadas.

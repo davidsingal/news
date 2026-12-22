@@ -1,4 +1,5 @@
 import { type Judgement, kindTopic } from "./judgement.ts";
+import { toLink } from "./texts.ts";
 import type { Article, RawItem, Section, Source, Topic } from "./types.ts";
 
 const HOUR = 3_600_000;
@@ -140,10 +141,10 @@ export function mergeStories(articles: Article[], keys: Map<string, string> = ne
     .map(([lead, ...others]) => {
       const story = [lead!, ...others].map(({ url }) => keys.get(url)).find(Boolean);
       const merged: Article = { ...lead!, story, alsoIn: [...lead!.alsoIn] };
-      for (const { source, url, image } of others) {
-        const known = merged.source === source || merged.alsoIn.some(({ name }) => name === source);
-        if (!known) merged.alsoIn.push({ name: source, url });
-        merged.image ??= image;
+      for (const other of others) {
+        const known = merged.source === other.source || merged.alsoIn.some(({ name }) => name === other.source);
+        if (!known) merged.alsoIn.push(toLink(other));
+        merged.image ??= other.image;
       }
       // A story several publishers carry matters more.
       merged.score *= coverageFactor(merged.alsoIn.length);

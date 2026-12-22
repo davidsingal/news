@@ -66,6 +66,11 @@ export interface RawItem {
 export interface SourceLink {
   name: string;
   url: string;
+  /** As the publisher wrote them. */
+  title: string;
+  excerpt?: string;
+  lang: Lang;
+  viaGoogleNews: boolean;
 }
 
 export interface Article {
@@ -86,6 +91,8 @@ export interface Article {
   topics: string[];
   /** Shared by the items that tell the same story, when it has been judged. */
   story?: string;
+  /** In Spanish, written by Claude. The title and the excerpt above stay as published. */
+  text?: { title: string; excerpt?: string };
   /** Other publishers covering the same story. */
   alsoIn: SourceLink[];
 }

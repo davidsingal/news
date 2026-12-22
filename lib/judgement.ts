@@ -1,3 +1,4 @@
+import { storySources } from "./texts.ts";
 import type { Article, Section } from "./types.ts";
 
 /** What an item is, when it is not plain news. The factor joins those of the section topics. */
@@ -106,7 +107,7 @@ export function dropRepeatedAcrossSections(sections: Article[][], coverage: (pub
         const alsoIn = [...article.alsoIn];
         for (const other of article.story ? stories : []) {
           if (other.story !== article.story) continue;
-          for (const link of [{ name: other.source, url: other.url }, ...other.alsoIn]) {
+          for (const link of storySources(other)) {
             if (link.name !== article.source && !alsoIn.some(({ name }) => name === link.name)) alsoIn.push(link);
           }
         }

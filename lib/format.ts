@@ -1,3 +1,5 @@
+export const LANGUAGES = { ca: "en catalán", en: "en inglés" };
+
 const TIME_ZONE = "Europe/Madrid";
 
 const dateTime = new Intl.DateTimeFormat("es-ES", {

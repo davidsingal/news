@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { joinJudgements, type Judgement, readAnswer, readJudgement, selectCandidates, storyKeys } from "../lib/judgement.ts";
 import { buildNews } from "../lib/news.ts";
 import { mergeStories } from "../lib/rank.ts";
-import { publishJudgement } from "../lib/refresh.ts";
+import { publishAnswer } from "../lib/refresh.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import type { Snapshot } from "../lib/snapshot.ts";
 import type { Article, Section } from "../lib/types.ts";
@@ -95,7 +95,7 @@ describe("a judged snapshot", () => {
     expect(urls()).toEqual([["w1", "w2"], ["t1", "t2"]]);
     const news = buildNews(sections, { ...snapshot, judgement: groups(["w2", "t1"]) });
     expect(news.map(({ articles }) => articles.map(({ url }) => url))).toEqual([["w1"], ["t1", "t2"]]);
-    expect(news[1]!.articles[0]!.alsoIn).toEqual([{ name: "world", url: "w2" }]);
+    expect(news[1]!.articles[0]!.alsoIn).toMatchObject([{ name: "world", url: "w2", title: "El Congreso limita los chips" }]);
   });
 
   it("lowers an item for its kind and says why", () => {
@@ -126,7 +126,7 @@ it("adds a judged story to what the rules grouped, whichever item leads", () => 
   expect(story!.alsoIn.map(({ name }) => name)).toEqual(["one", "two"]);
 });
 
-describe("publishJudgement", () => {
+describe("publishAnswer", () => {
   afterEach(() => void vi.unstubAllEnvs());
 
   const [source] = SECTIONS.find(({ id }) => id === "nacional")!.sources;
@@ -138,19 +138,19 @@ describe("publishJudgement", () => {
     const saved: Snapshot = { refreshedAt: NOW, sources: { [source!.url]: { items: [item("uno"), item("dos")], fetchedAt: NOW } } };
     store.set("snapshot.json", JSON.stringify(saved));
     const judgement = { groups: [[item("uno").url, item("dos").url], ["https://evil.example/"]], kinds: {} };
-    store.set("judgement.json", JSON.stringify({ refreshedAt: answeredAt, judgement }));
+    store.set("answer.json", JSON.stringify({ refreshedAt: answeredAt, judgement }));
   };
   const judged = () => (JSON.parse(store.get("snapshot.json")!) as Snapshot).judgement;
 
   it("saves only what refers to the current news", async () => {
     prepare(NOW);
-    expect(await publishJudgement()).toMatchObject({ groups: 1, problems: [expect.any(String)] });
+    expect(await publishAnswer()).toMatchObject({ groups: 1, problems: [expect.any(String)] });
     expect(judged()?.groups).toEqual([[item("uno").url, item("dos").url]]);
   });
 
   it("ignores an answer about older news", async () => {
     prepare(NOW - 1);
-    expect(await publishJudgement()).toBeUndefined();
+    expect(await publishAnswer()).toBeUndefined();
     expect(judged()).toBeUndefined();
   });
 });

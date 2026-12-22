@@ -1,11 +1,11 @@
 import { getImageProps } from "next/image";
-import { formatDateTime } from "../lib/format.ts";
+import { formatDateTime, LANGUAGES } from "../lib/format.ts";
 import { getSection } from "../lib/sections.ts";
-import type { Article, Lang } from "../lib/types.ts";
+import { storySources } from "../lib/texts.ts";
+import type { Article } from "../lib/types.ts";
 import { NewsImage } from "./news-image.tsx";
 import { RelativeTime } from "./relative-time.tsx";
-
-const LANGUAGES: Record<Exclude<Lang, "es">, string> = { ca: "en catalán", en: "en inglés" };
+import { StorySources } from "./story-sources.tsx";
 
 /** Width of the picture of each variant, for the browser to choose a copy. The breakpoints are those of globals.css. */
 const PICTURE_SIZES = {
@@ -34,7 +34,11 @@ function smallerCopies(src: string, sizes: string) {
 }
 
 export function Story({ article, variant, heading: Heading, opening, showSection }: Props) {
-  const { title, url, source, viaGoogleNews, lang, section, publishedAt, excerpt, image, resizeImage, alsoIn } = article;
+  const { url, viaGoogleNews, section, publishedAt, image, resizeImage, text } = article;
+  const { title, excerpt } = text ?? article;
+  const lang = text ? "es" : article.lang;
+  const sources = storySources(article);
+  const isShared = sources.length > 1;
   const sectionTitle = getSection(section)?.title;
   return (
     <article className={`story ${variant}`}>
@@ -54,35 +58,26 @@ export function Story({ article, variant, heading: Heading, opening, showSection
         {showSection && (
           <p className="section-label">{sectionTitle}</p>
         )}
-        <Heading lang={lang}>
-          <a href={url} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-            {title}
-          </a>
-        </Heading>
+        {isShared ? (
+          <StorySources title={title} lang={lang} heading={Heading} sources={sources} />
+        ) : (
+          <Heading lang={lang}>
+            <a href={url} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+              {title}
+            </a>
+          </Heading>
+        )}
         {excerpt && (
           <p className="excerpt" lang={lang}>
             {excerpt}
           </p>
         )}
         <p className="meta">
-          <span className="source">{source}</span>
-          {viaGoogleNews && <span>vía Google News</span>}
-          {lang !== "es" && <span>{LANGUAGES[lang]}</span>}
+          <span className="source">{sources.map(({ name }) => name).join(", ")}</span>
+          {!isShared && viaGoogleNews && <span>vía Google News</span>}
+          {!isShared && article.lang !== "es" && <span>{text ? "original " : ""}{LANGUAGES[article.lang]}</span>}
           <RelativeTime timestamp={publishedAt} absolute={formatDateTime(publishedAt)} />
         </p>
-        {alsoIn.length > 0 && (
-          <p className="also">
-            También en{" "}
-            {alsoIn.map((other, index) => (
-              <span key={other.url}>
-                {index > 0 && ", "}
-                <a href={other.url} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
-                  {other.name}
-                </a>
-              </span>
-            ))}
-          </p>
-        )}
       </div>
     </article>
   );
