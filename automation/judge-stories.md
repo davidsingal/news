@@ -61,6 +61,7 @@ For both:
 - The page already names the publishers. Write "según" and the name of a publisher only when they contradict each other.
 - Every sentence says who does what: do not leave the subject to be guessed.
 - Keep figures as the source writes them: digits stay digits, and words stay words. Do not convert currencies or units, but name them in Spanish: "$80" is "80 dólares", "21ft" is "21 pies" and "1.5 billion" is "1.500 millones".
+- Use the Spanish terms of sailing: a "gaff" rig is "cangreja" (not "botavara", which is the boom), "foiling" is "con foils" and a "performance yacht" is a "velero de altas prestaciones".
 - In the lottery, "una sèrie del 41078" is "una serie del 41078": 41078 is the number, not the series.
 - Sentence case, as in Spanish headlines. Keep names of people, products and programs. Use the usual Spanish name of places and institutions when there is one (Cataluña, Lérida), but keep Catalan names of comarcas, streets, venues and local bodies (Baix Camp, Moll de Costa, Bombers).
 - In `programacion` and `tecnologia`, keep the technical terms that developers use in English.
