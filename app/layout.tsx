@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Newsreader } from "next/font/google";
 import Link from "next/link";
+import { SectionNav } from "../components/section-nav.tsx";
 import { Today } from "../components/today.tsx";
 import { formatToday } from "../lib/format.ts";
 import { SECTIONS } from "../lib/sections.ts";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://news.davidsingal.com"),
@@ -35,16 +36,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="brand">
             Noticias
           </Link>
-          <nav aria-label="Secciones">
-            <ul>
-              {SECTIONS.map(({ id, title }) => (
-                <li key={id}>
-                  <Link href={`/seccion/${id}`}>{title}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* Only what the menu needs: the sections also carry regular expressions and sources. */}
+          <SectionNav sections={SECTIONS.map(({ id, title }) => ({ id, title }))} />
         </header>
+        {/* Every link that leaves the site points here with aria-describedby. */}
+        <span id="new-tab" hidden>
+          Se abre en otra pestaña
+        </span>
         <main id="contenido">{children}</main>
       </body>
     </html>

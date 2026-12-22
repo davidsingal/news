@@ -44,20 +44,20 @@ export default async function SectionPage({ params }: Props) {
       {articles.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
       {lead && (
         <div className="section-lead">
-          <Story article={lead} variant="lead" />
+          <Story article={lead} variant="lead" heading="h2" />
         </div>
       )}
       <ul className="columns three ruled">
-        {cards.map((article) => (
+        {cards.map((article, index) => (
           <li key={article.url}>
-            <Story article={article} variant="card" />
+            <Story article={article} variant="card" heading="h2" opening={index === 0} />
           </li>
         ))}
       </ul>
       <ul className="list ruled">
         {others.map((article) => (
           <li key={article.url}>
-            <Story article={article} variant="item" />
+            <Story article={article} variant="item" heading="h2" />
           </li>
         ))}
       </ul>

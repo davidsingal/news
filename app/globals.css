@@ -6,7 +6,7 @@
   --line: light-dark(#0a0a0a, #5c5c5a);
   --hairline: light-dark(#d2d2d0, #363635);
   --placeholder: light-dark(#ececea, #232322);
-  --placeholder-ink: light-dark(#c4c4c1, #4a4a48);
+  --placeholder-ink: light-dark(#81817e, #757572);
   --sans: var(--font-archivo), system-ui, sans-serif;
   --serif: var(--font-newsreader), Georgia, serif;
   --gap: clamp(1.5rem, 2.6vw, 2.25rem);
@@ -24,7 +24,6 @@ body {
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.0625rem;
-  font-optical-sizing: auto;
   line-height: 1.42;
   -webkit-text-size-adjust: 100%;
 }
@@ -128,6 +127,12 @@ h3,
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.masthead [aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.35em;
 }
 
 main {
@@ -248,7 +253,7 @@ main {
   align-items: start;
 }
 
-.item h3 {
+.item h2 {
   font-size: 1.4375rem;
 }
 
@@ -292,6 +297,12 @@ main {
 .also a {
   color: var(--ink);
   font-weight: 650;
+}
+
+/* At least 24px high, to be easy to tap. */
+.also a {
+  display: inline-block;
+  padding-block: 0.2rem;
 }
 
 /* Front page */
@@ -341,6 +352,7 @@ main {
 .see-all {
   position: relative;
   flex: none;
+  padding-block: 0.4rem;
   font-size: 0.9375rem;
   font-weight: 650;
   text-decoration: underline;

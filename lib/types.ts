@@ -79,6 +79,8 @@ export interface Article {
   publishedAt: number;
   excerpt?: string;
   image?: string;
+  /** The photo is heavy: serve a smaller copy. */
+  resizeImage?: boolean;
   score: number;
   /** Labels of the topics that changed the score. */
   topics: string[];

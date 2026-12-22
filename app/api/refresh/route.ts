@@ -1,6 +1,6 @@
 import { handleSchedule } from "@vercel/schedules";
 import { revalidatePath } from "next/cache";
-import { refreshSnapshot } from "../../../lib/snapshot.ts";
+import { refreshSnapshot } from "../../../lib/refresh.ts";
 
 export const maxDuration = 60;
 

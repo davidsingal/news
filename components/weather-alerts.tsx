@@ -47,7 +47,9 @@ export function WeatherAlerts({ only }: { only?: AlertZoneId }) {
         <Zone key={zone.id} zone={zone} />
       ))}
       {state.status === "ready" && (
-        <p className="alerts-note">Avisos de AEMET, consultados a las {formatTime(state.data.checkedAt)}.</p>
+        <p className="alerts-note" aria-live="off">
+          Avisos de AEMET, consultados a las {formatTime(state.data.checkedAt)}.
+        </p>
       )}
       <noscript>
         <a href={AEMET_ALERTS}>Ver los avisos en AEMET</a>
@@ -68,7 +70,7 @@ function Zone({ zone }: { zone: ZoneAlerts }) {
   return (
     <div className="alert-zone">
       <h2>
-        <a href={zone.url} target="_blank" rel="noopener noreferrer">
+        <a href={zone.url} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
           {zone.place}
         </a>{" "}
         <small>{zone.zone}</small>

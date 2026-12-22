@@ -1,4 +1,5 @@
-import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
+import { type ImageSizes, shouldResize } from "./images.ts";
+import { limitPerSource, MAX_SECTION_STORIES, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
 import { getSnapshot, type Snapshot } from "./snapshot.ts";
 import type { Article, Section } from "./types.ts";
@@ -13,8 +14,16 @@ export interface SectionNews {
   refreshedAt: number;
 }
 
+/** The first story opens its page. */
+function markHeavyImages(articles: Article[], sizes?: ImageSizes): Article[] {
+  return articles.map((article, index) => ({
+    ...article,
+    resizeImage: article.image ? shouldResize(article.image, sizes, { lead: index === 0 }) : false,
+  }));
+}
+
 /** Ages count from the refresh, so every page shows the same order until the next one. */
-export function buildSectionNews(section: Section, { refreshedAt, sources }: Snapshot): SectionNews {
+export function buildSectionNews(section: Section, { refreshedAt, sources, imageSizes }: Snapshot): SectionNews {
   const failedSources: string[] = [];
   const savedSources: string[] = [];
   const articles = section.sources.flatMap((source) => {
@@ -28,7 +37,7 @@ export function buildSectionNews(section: Section, { refreshedAt, sources }: Sna
   });
   return {
     section,
-    articles: limitPerSource(mergeStories(articles), section.maxPerSource),
+    articles: markHeavyImages(limitPerSource(mergeStories(articles), section.maxPerSource), imageSizes),
     failedSources,
     savedSources,
     refreshedAt,
@@ -46,11 +55,19 @@ export function assertNotEmpty(total: number): void {
   }
 }
 
+/** The photos that the pages can show, which are the only ones worth measuring. */
+export function shownImages(snapshot: Snapshot): string[] {
+  const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot).articles);
+  return [...pickHighlights(sections), ...sections.flatMap((articles) => articles.slice(0, MAX_SECTION_STORIES))].flatMap(
+    ({ image }) => image ?? [],
+  );
+}
+
 export async function getFrontPage() {
   const snapshot = await getSnapshot(SECTIONS.flatMap(({ sources }) => sources));
   const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot));
   assertNotEmpty(sections.reduce((total, { articles }) => total + articles.length, 0));
-  const highlights = pickHighlights(sections.map(({ articles }) => articles));
+  const highlights = markHeavyImages(pickHighlights(sections.map(({ articles }) => articles)), snapshot.imageSizes);
 
   // Nothing appears twice on the front page.
   const shown = new Set(highlights.map(({ url }) => url));

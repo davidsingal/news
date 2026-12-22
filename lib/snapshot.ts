@@ -1,6 +1,6 @@
 import { BlobNotFoundError, get, put } from "@vercel/blob";
 import { fetchFeed } from "./feeds.ts";
-import { SECTIONS } from "./sections.ts";
+import type { ImageSizes } from "./images.ts";
 import type { RawItem, Source } from "./types.ts";
 
 /** A source that fails keeps its previous items for this long. */
@@ -17,6 +17,8 @@ export interface Snapshot {
   refreshedAt: number;
   /** By source URL. A source is missing when it failed and had nothing recent saved. */
   sources: Record<string, SourceItems>;
+  /** Of the photos on the pages. */
+  imageSizes?: ImageSizes;
 }
 
 type Load = (source: Source) => Promise<RawItem[]>;
@@ -62,7 +64,7 @@ export function parseSnapshot(json: string): Snapshot | undefined {
   }
 }
 
-async function readSnapshot(): Promise<Snapshot | undefined> {
+export async function readSnapshot(): Promise<Snapshot | undefined> {
   if (!hasStore()) return undefined;
   try {
     const blob = await get(path(), { access: "private", useCache: false });
@@ -88,18 +90,18 @@ export async function getSnapshot(sources: Source[]): Promise<Snapshot> {
 
 const warn = (error: unknown) => console.warn(`[snapshot] ${String(error)}`);
 
-/** Reads every source and saves the result. When it throws, the previous snapshot stays as it was. */
-export async function refreshSnapshot(): Promise<{ sources: number; answered: number }> {
+/** Only production may replace its own file. */
+export function assertCanWrite(): void {
   if (process.env.VERCEL_ENV !== "production" && !process.env.SNAPSHOT_PATH) {
     throw new Error("Only production can replace its snapshot");
   }
-  const sources = SECTIONS.flatMap((section) => section.sources);
-  const snapshot = await buildSnapshot(sources, (source) => fetchFeed(source, { fresh: true }), await readSnapshot());
+}
+
+export async function writeSnapshot(snapshot: Snapshot): Promise<void> {
+  assertCanWrite();
   await put(path(), JSON.stringify(snapshot), {
     access: "private",
     allowOverwrite: true,
     contentType: "application/json",
   });
-  const answered = Object.values(snapshot.sources).filter(({ fetchedAt }) => fetchedAt === snapshot.refreshedAt);
-  return { sources: sources.length, answered: answered.length };
 }

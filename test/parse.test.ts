@@ -63,6 +63,21 @@ describe("parseFeed", () => {
     expect(bbc?.image).toBe("https://ichef.bbci.co.uk/ace/ws/800/a.jpg");
   });
 
+  it("skips emoji and the picture of a missing photo", () => {
+    const [emoji] = parseFeed(
+      rss(`<title>T</title><link>https://example.com/a</link>${DATE}
+        <description><![CDATA[<img src="https://s.w.org/images/core/emoji/17/72x72/1f384.png"><img src="/i.jpg">]]></description>`),
+      FEED,
+    );
+    expect(emoji?.image).toBe("https://example.com/i.jpg");
+    const [missing] = parseFeed(
+      rss(`<title>T</title><link>https://example.com/a</link>${DATE}
+        <media:content url="https://example.com/images/404.jpg" type="image/jpeg"/>`),
+      FEED,
+    );
+    expect(missing?.image).toBeUndefined();
+  });
+
   it("removes the WordPress footer from the excerpt", () => {
     const [item] = parseFeed(
       rss(`<title>T</title><link>https://example.com/a</link>${DATE}
