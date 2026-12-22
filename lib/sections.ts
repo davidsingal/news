@@ -1,4 +1,4 @@
-import type { Section, Source } from "./types.ts";
+import type { Section, Source, Topic } from "./types.ts";
 
 const googleNews = (query: string) =>
   `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=es&gl=ES&ceid=ES:es`;
@@ -25,6 +25,14 @@ const SMALL_CHILDREN = words(
   "cuentacuentos|cuento*|conte|contes|contacontes|infantil*|niñ*|nens|nenes|bebé*|nadons|petits|ludoteca|títere*|titelles|circo|circ|magia|màgia|granja|papá noel|pare noel|reyes magos|reis mags|cabalgata*|cavalcada*|pista de hielo|pista de gel|patinar|portaventura|aquopolis|parque infantil|parc infantil|parc de nadal|belén viviente|pessebre vivent",
 );
 const OTHER_AGES = words("joven|jóvenes|jove|joves|juvenil*|mayores de|tercera edad|gent gran|jubila*");
+
+/** Season's greetings and live blogs: nothing happened, or it is told better in its own item. */
+const GREETINGS: Topic = {
+  label: "felicitaciones",
+  match: words("feliz navidad|felices fiestas|feliz año|bon nadal|bones festes|feliç any"),
+  factor: 0.2,
+};
+const LIVE: Topic = { label: "directos", match: words("en directo|última hora|en vivo|live updates"), factor: 0.4 };
 
 /** Single place to personalise the site: sections, sources, weights and keywords. */
 export const SECTIONS: Section[] = [
@@ -62,6 +70,7 @@ export const SECTIONS: Section[] = [
         match: words("pleno|licitación|anuncio público|bases|bolsa de empleo|recaudación|adjudicación|concesión|explotación"),
         factor: 0.4,
       },
+      GREETINGS,
     ],
     sources: [
       { name: "Ayto. de Venturada", url: "https://venturada.org/feed/", weight: 1.4, official: true },
@@ -123,6 +132,7 @@ export const SECTIONS: Section[] = [
         ),
         factor: 0.5,
       },
+      GREETINGS,
     ],
     sources: [
       { name: "Diari de Tarragona", url: "https://www.diaridetarragona.com/rss/tarragona" },
@@ -159,6 +169,7 @@ export const SECTIONS: Section[] = [
     topics: [
       { label: "deporte", match: words("cf|fc|real sociedad|play off|liga|fútbol"), factor: 0.2 },
       { label: "opinión", match: words("opinión|editorial|columna|análisis"), factor: 0.6 },
+      LIVE,
     ],
     sources: [
       { name: "El País", url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada" },
@@ -174,7 +185,10 @@ export const SECTIONS: Section[] = [
     description: "Qué pasa en el mundo",
     halfLifeHours: 12,
     maxAgeHours: 48,
-    topics: [{ label: "famosos y virales", match: words("rihanna|viral|celebrity|singer|actor|actress|royal*"), factor: 0.4 }],
+    topics: [
+      { label: "famosos y virales", match: words("rihanna|viral|celebrity|singer|actor|actress|royal*"), factor: 0.4 },
+      LIVE,
+    ],
     sources: [
       { name: "El País", url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada" },
       { name: "El Mundo", url: "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml" },

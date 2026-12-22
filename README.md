@@ -9,6 +9,7 @@ pnpm test          # tests de parseo y ranking
 pnpm typecheck
 pnpm build
 pnpm rank          # explica la puntuación de cada noticia
+pnpm measure:stories  # mide cuántas noticias repetidas se detectan
 pnpm check:feeds   # comprueba en vivo todas las fuentes
 ```
 

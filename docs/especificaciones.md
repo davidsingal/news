@@ -75,20 +75,22 @@ peso de la fuente × frescura × posición × temas × cobertura
 
 | Sección | Sube | Baja |
 | --- | --- | --- |
-| Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 · Niños pequeños ×1,5 | Agenda ×0,7 · Otras edades ×0,6 · Trámites ×0,4 |
-| Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Niños pequeños ×2 · Puerto y barco ×1,7 · Planes en familia ×1,6 · Moverse y servicios ×1,3 | Otras edades ×0,6 · Política y empresa ×0,5 |
-| España | | Opinión ×0,6 · Deporte ×0,2 |
-| Internacional | | Famosos y virales ×0,4 |
+| Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 · Niños pequeños ×1,5 | Agenda ×0,7 · Otras edades ×0,6 · Trámites ×0,4 · Felicitaciones ×0,2 |
+| Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Niños pequeños ×2 · Puerto y barco ×1,7 · Planes en familia ×1,6 · Moverse y servicios ×1,3 | Otras edades ×0,6 · Política y empresa ×0,5 · Felicitaciones ×0,2 |
+| España | | Opinión ×0,6 · Directos ×0,4 · Deporte ×0,2 |
+| Internacional | | Famosos y virales ×0,4 · Directos ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
 | Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Velero pequeño ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 · Motor y grandes yates ×0,4 |
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 
-**Reparto entre fuentes**: cada una coloca como máximo 4 noticias antes de dar paso a las demás (2 en Venturada, 5 en Tarragona). Las que exceden el límite pasan al final, no se pierden.
+**Reparto entre fuentes**: cada una coloca hasta 4 noticias sin penalización (2 en Venturada, 5 en Tarragona). A partir de ahí, cada noticia más vale la mitad que la anterior: ×0,5, ×0,25, etc.
+
+**Repetidas**: dos noticias de una sección se unen si sus titulares comparten suficientes palabras. No cuentan los años ni las palabras que ese día aparecen en muchos titulares de la sección. Ante la duda no se unen, porque unir dos noticias distintas oculta una. `pnpm measure:stories` lo mide con parejas reales revisadas a mano.
 
 Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
-`pnpm rank` muestra la puntuación y los temas de cada noticia en directo. `pnpm rank venturada` lo limita a una sección.
+`pnpm rank` muestra la puntuación, los medios unidos y los temas de cada noticia en directo. `pnpm rank venturada` lo limita a una sección.
 
 Para las 5 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entran las mejores, con un máximo de una por sección.
 
