@@ -15,7 +15,11 @@ Una portada de uso personal que muestre lo importante del día en los temas que 
 
 Una noticia no se repite dentro de la portada. Los bloques alternan dos composiciones: cuatro columnas con foto, o una noticia grande con tres titulares al lado. La grande es la mejor de las 4 que tenga foto o, si ninguna tiene, la primera.
 
-Cada sección abre con una noticia grande, sigue con 3 tarjetas y termina con una lista con miniaturas. En móvil, las noticias secundarias se reducen a titular y miniatura.
+Cada sección abre con una noticia grande, sigue con 3 tarjetas y termina con una lista con miniaturas. En móvil, las noticias secundarias se reducen a titular y miniatura, y sin foto el titular ocupa todo el ancho.
+
+El menú de secciones queda fijo arriba al bajar. En móvil se desliza hacia los lados y se coloca solo en la sección actual.
+
+Una dirección que no existe muestra una página 404 en español.
 
 ## Secciones
 
@@ -50,7 +54,7 @@ Las fuentes de cada una están en `lib/sections.ts`.
 
 ## Mar y tiempo en Tarragona
 
-- La página de Tarragona muestra 7 días de oleaje, viento en nudos con rachas, cielo, lluvia y temperatura, y la temperatura del agua. El fin de semana (viernes a domingo) va destacado.
+- La página de Tarragona muestra 7 días de oleaje, viento en nudos con rachas, cielo, lluvia y temperatura, y la temperatura del agua. El fin de semana (viernes a domingo) va destacado. En móvil se ven hoy y el fin de semana, y un botón muestra el resto.
 - La portada resume solo el fin de semana más próximo, bajo los avisos.
 - Son los valores máximos del día en un punto del mar frente al puerto, según Open-Meteo. El estado de la mar usa la escala Douglas.
 - Es orientativo: se enlaza a la predicción costera de AEMET y a Puertos del Estado, que son las fuentes oficiales.

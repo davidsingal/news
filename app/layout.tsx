@@ -36,9 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="brand">
             Noticias
           </Link>
-          {/* Only what the menu needs: the sections also carry regular expressions and sources. */}
-          <SectionNav sections={SECTIONS.map(({ id, title }) => ({ id, title }))} />
         </header>
+        {/* Only what the menu needs: the sections also carry regular expressions and sources. */}
+        <SectionNav sections={SECTIONS.map(({ id, title }) => ({ id, title }))} />
         {/* Every link that leaves the site points here with aria-describedby. */}
         <span id="new-tab" hidden>
           Se abre en otra pestaña

@@ -9,6 +9,7 @@
   --placeholder-ink: light-dark(#81817e, #757572);
   --sans: var(--font-archivo), system-ui, sans-serif;
   --serif: var(--font-newsreader), Georgia, serif;
+  --edge: clamp(1rem, 3vw, 2rem);
   --gap: clamp(1.5rem, 2.6vw, 2.25rem);
 }
 
@@ -16,6 +17,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Keeps what gets the focus clear of the fixed menu. */
+html {
+  scroll-padding-top: 4rem;
 }
 
 body {
@@ -60,10 +66,11 @@ a:hover {
 }
 
 .masthead,
+.section-nav ul,
 main {
   max-width: 84rem;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: var(--edge);
 }
 
 h1,
@@ -111,16 +118,33 @@ h3,
   text-decoration: none;
 }
 
-.masthead ul {
+.section-nav {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--bg);
+}
+
+.section-nav ul {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 1.5rem;
   padding-block: 0.4rem;
-  border-block: 1px solid var(--line);
 }
 
-.masthead li a {
+/* Lines as wide as the page. */
+.section-nav::before,
+.section-nav::after {
+  content: "";
+  display: block;
+  width: min(100% - 2 * var(--edge), 84rem - 2 * var(--edge));
+  margin-inline: auto;
+  border-top: 1px solid var(--line);
+}
+
+.section-nav a {
   display: block;
   padding-block: 0.4rem;
   font-size: 1rem;
@@ -129,7 +153,7 @@ h3,
   white-space: nowrap;
 }
 
-.masthead [aria-current] {
+.section-nav [aria-current] {
   text-decoration: underline;
   text-decoration-thickness: 0.14em;
   text-underline-offset: 0.35em;
@@ -303,6 +327,10 @@ main {
 .also a {
   display: inline-block;
   padding-block: 0.2rem;
+}
+
+:is(.alerts, .weekend-forecast) h2 a {
+  padding-block: 0.15rem;
 }
 
 /* Front page */
@@ -577,6 +605,22 @@ main {
   font-size: 0.875rem;
 }
 
+.days button {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-stretch: 88%;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
 .weekend-forecast {
   flex: 1;
   padding-left: var(--gap);
@@ -717,17 +761,89 @@ main {
     display: none;
   }
 
-  .masthead ul {
+  /* The faded edge tells that there is more. The padding lets the last section scroll clear of it. */
+  .section-nav ul {
     flex-wrap: nowrap;
-    gap: 1rem;
+    gap: 1.25rem;
     justify-content: flex-start;
     overflow-x: auto;
-    margin-inline: calc(clamp(1rem, 3vw, 2rem) * -1);
-    padding-inline: clamp(1rem, 3vw, 2rem);
+    padding-right: 3.5rem;
     scrollbar-width: none;
+    mask-image: linear-gradient(to left, transparent, #000 3.5rem);
   }
 
-  .masthead li a {
+  .section-nav a {
     font-size: 0.9375rem;
+  }
+
+  .section-nav::before,
+  .section-nav::after {
+    width: 100%;
+  }
+
+  /* Without a photo the headline takes the whole row. */
+  .item:not(:has(img)),
+  .ruled li:not(:first-child) .card:not(:has(img)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item:not(:has(img)) .picture,
+  .ruled li:not(:first-child) .card:not(:has(img)) .picture {
+    display: none;
+  }
+
+  .days.collapsed .extra {
+    display: none;
+  }
+
+  .days button {
+    display: block;
+  }
+
+  .briefing {
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .briefing .weekend-forecast {
+    padding-top: 0.6rem;
+  }
+
+  .alerts {
+    gap: 0.35rem;
+    min-height: 5.75rem;
+  }
+
+  .alerts h2,
+  .weekend-forecast h2 {
+    font-size: 1.25rem;
+  }
+
+  /* One line for a place without alerts. */
+  .quiet {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .quiet small {
+    display: none;
+  }
+
+  .alerts-note,
+  .weekend-forecast li {
+    font-size: 0.875rem;
+  }
+}
+
+/* Without JavaScript the button does nothing. */
+@media (max-width: 44rem) and (scripting: none) {
+  .days.collapsed tr.extra {
+    display: grid;
+  }
+
+  .days button {
+    display: none;
   }
 }
