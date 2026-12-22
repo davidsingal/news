@@ -9,7 +9,8 @@ const LANGUAGES: Record<Exclude<Lang, "es">, string> = { ca: "en catalán", en: 
 
 interface Props {
   article: Article;
-  variant: "lead" | "card" | "feature" | "row";
+  /** Every variant but "row" has a picture, or the flag of the section in its place. */
+  variant: "lead" | "card" | "feature" | "item" | "row";
   showSection?: boolean;
 }
 
@@ -18,7 +19,12 @@ export function Story({ article, variant, showSection }: Props) {
   const Heading = showSection ? "h2" : "h3";
   return (
     <article className={`story ${variant}`}>
-      {image && variant !== "row" && <NewsImage src={image} eager={variant === "lead"} />}
+      {variant !== "row" && (
+        <div className="picture">
+          <SignalFlag section={section} />
+          {image && <NewsImage src={image} eager={variant === "lead"} />}
+        </div>
+      )}
       <div className="body">
         {showSection && (
           <p className="section-label">
@@ -31,7 +37,7 @@ export function Story({ article, variant, showSection }: Props) {
             {title}
           </a>
         </Heading>
-        {excerpt && variant !== "row" && (
+        {excerpt && (
           <p className="excerpt" lang={lang}>
             {excerpt}
           </p>

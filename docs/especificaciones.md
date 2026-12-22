@@ -13,7 +13,9 @@ Una portada de uso personal que muestre lo importante del día en los temas que 
 | `/` | Resumen del día: avisos, tiempo del fin de semana en Tarragona, hasta 5 destacadas y un bloque por sección con 4 noticias y «Ver todo» |
 | `/seccion/<id>` | Hasta 16 noticias de una sección |
 
-Una noticia no se repite dentro de la portada. Cada bloque abre con la mejor de sus 4 noticias que tenga foto o, si ninguna tiene, con la primera.
+Una noticia no se repite dentro de la portada. Los bloques alternan dos composiciones: cuatro columnas con foto, o una noticia grande con tres titulares al lado. La grande es la mejor de las 4 que tenga foto o, si ninguna tiene, la primera.
+
+Cada sección abre con una noticia grande, sigue con 3 tarjetas y termina con una lista con miniaturas. En móvil, las noticias secundarias se reducen a titular y miniatura.
 
 ## Secciones
 
@@ -38,7 +40,7 @@ Las fuentes de cada una están en `lib/sections.ts`.
 - Si varios medios cubren la misma historia, sale una vez y «También en» enlaza a los demás.
 - Si llega por Google News se indica «vía Google News». El enlace pasa por Google antes de abrir el medio.
 - Se avisa cuando está en catalán o en inglés. No se traduce.
-- Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye.
+- Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye. Si no hay foto o no carga, su hueco muestra la bandera de la sección.
 
 ## Avisos de AEMET
 

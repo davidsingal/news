@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Hotlinked from the publisher, so it removes itself when the image is blocked or gone. */
+/** Hotlinked from the publisher, so it removes itself when blocked or gone and uncovers the placeholder. */
 export function NewsImage({ src, eager }: { src: string; eager?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const [failed, setFailed] = useState(false);
@@ -17,7 +17,6 @@ export function NewsImage({ src, eager }: { src: string; eager?: boolean }) {
   return (
     <img
       ref={ref}
-      className="picture"
       src={src}
       alt=""
       loading={eager ? "eager" : "lazy"}

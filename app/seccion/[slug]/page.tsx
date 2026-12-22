@@ -13,6 +13,8 @@ import { getSection, SECTIONS } from "../../../lib/sections.ts";
 export const revalidate = 900;
 export const dynamicParams = false;
 
+const CARDS = 3;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -29,6 +31,9 @@ export default async function SectionPage({ params }: Props) {
   if (!section) notFound();
   const { articles, failedSources, savedSources } = await getSectionNews(section);
   assertNotEmpty(articles.length);
+  const [lead, ...rest] = articles.slice(0, MAX_SECTION_STORIES);
+  const cards = rest.slice(0, CARDS);
+  const others = rest.slice(CARDS);
   return (
     <>
       <header className="section-header">
@@ -41,13 +46,25 @@ export default async function SectionPage({ params }: Props) {
       {(section.id === "venturada" || section.id === "tarragona") && <WeatherAlerts only={section.id} />}
       {section.id === "tarragona" && <SeaForecast />}
       {articles.length === 0 && <p className="empty">Ahora mismo no hay noticias. Vuelve en unos minutos.</p>}
-      <ol className="highlights">
-        {articles.slice(0, MAX_SECTION_STORIES).map((article, index) => (
+      {lead && (
+        <div className="section-lead">
+          <Story article={lead} variant="lead" />
+        </div>
+      )}
+      <ul className="columns three ruled">
+        {cards.map((article) => (
           <li key={article.url}>
-            <Story article={article} variant={index === 0 ? "lead" : "card"} />
+            <Story article={article} variant="card" />
           </li>
         ))}
-      </ol>
+      </ul>
+      <ul className="list ruled">
+        {others.map((article) => (
+          <li key={article.url}>
+            <Story article={article} variant="item" />
+          </li>
+        ))}
+      </ul>
       <PageFooter failedSources={failedSources} savedSources={savedSources} />
     </>
   );
