@@ -1,5 +1,7 @@
 /** Photos heavier than this are resized by Vercel, which has a monthly quota. The rest load from the publisher. */
 export const LARGE_IMAGE_BYTES = 200 * 1024;
+/** Lower for the photo that opens a page, because it decides how fast the page feels. */
+export const LARGE_LEAD_IMAGE_BYTES = 100 * 1024;
 
 /**
  * Servers whose photos may be resized. An open list would let anyone spend the quota.
@@ -68,11 +70,12 @@ export async function measureImages(
   return Object.fromEntries(sizes.flat());
 }
 
-const isLarge = (size: number | null | undefined) => size === null || (size !== undefined && size > LARGE_IMAGE_BYTES);
+const isLarge = (size: number | null | undefined, limit = LARGE_IMAGE_BYTES) =>
+  size === null || (size !== undefined && size > limit);
 
 /** An unknown size counts as large, just in case. A photo that was never measured does not. */
-export function shouldResize(url: string, sizes: ImageSizes = {}): boolean {
-  return isLarge(sizes[url]) && IMAGE_HOSTS.includes(new URL(url).host);
+export function shouldResize(url: string, sizes: ImageSizes = {}, { lead = false } = {}): boolean {
+  return isLarge(sizes[url], lead ? LARGE_LEAD_IMAGE_BYTES : LARGE_IMAGE_BYTES) && IMAGE_HOSTS.includes(new URL(url).host);
 }
 
 /** Hosts to consider for `IMAGE_HOSTS`. */

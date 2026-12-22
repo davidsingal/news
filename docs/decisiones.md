@@ -164,7 +164,7 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 
 **2026-12-22.** Las fotos eran 3,2 de los 3,5 MB de la portada en móvil, y la principal pesaba 1,35 MB. De las 91 fotos del sitio, 33 superaban los 200 KB y sumaban el 84 % del peso, así que solo se reducen esas.
 
-- **Cuota**: el plan Hobby de Vercel incluye 5.000 transformaciones al mes. Con dos anchos, un solo formato y unas 40 fotos grandes nuevas al día serían unas 2.400. Si se agota, Vercel no cobra: da error y la web carga la original.
+- **Cuota**: el plan Hobby de Vercel incluye 5.000 transformaciones al mes. Con dos anchos, un solo formato y unas 40 fotos grandes nuevas al día serían unas 2.400, y hasta 540 más por las que abren las nueve páginas. Si se agota, Vercel no cobra: da error y la web carga la original.
 - **Lista cerrada de servidores**: con una lista abierta, cualquiera podría gastar la cuota.
-- **Umbral**: `LARGE_IMAGE_BYTES`, en `lib/images.ts`. Bajarlo aligera más las páginas y gasta más cuota.
+- **Umbral**: `LARGE_IMAGE_BYTES`, en `lib/images.ts`. La foto que abre la página tiene uno más bajo, `LARGE_LEAD_IMAGE_BYTES`, porque de ella depende lo rápida que se percibe. Bajarlo aligera más las páginas y gasta más cuota.
 - **Newsreader sin tamaño óptico**: ahorra 74 KB y la diferencia apenas se aprecia.

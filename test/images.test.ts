@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { LARGE_IMAGE_BYTES, measureImages, shouldResize, unlistedHosts } from "../lib/images.ts";
+import { LARGE_IMAGE_BYTES, LARGE_LEAD_IMAGE_BYTES, measureImages, shouldResize, unlistedHosts } from "../lib/images.ts";
 import { buildSectionNews, shownImages } from "../lib/news.ts";
 import { SECTIONS } from "../lib/sections.ts";
 
@@ -10,6 +10,8 @@ it("resizes only photos over the threshold or of unknown size, from listed serve
   expect(shouldResize(LISTED, { [LISTED]: LARGE_IMAGE_BYTES + 1 })).toBe(true);
   expect(shouldResize(LISTED, { [LISTED]: null })).toBe(true);
   expect(shouldResize(LISTED, { [LISTED]: LARGE_IMAGE_BYTES })).toBe(false);
+  expect(shouldResize(LISTED, { [LISTED]: LARGE_IMAGE_BYTES }, { lead: true })).toBe(true);
+  expect(shouldResize(LISTED, { [LISTED]: LARGE_LEAD_IMAGE_BYTES }, { lead: true })).toBe(false);
   expect(shouldResize(LISTED, {})).toBe(false);
   expect(shouldResize(LISTED)).toBe(false);
   expect(shouldResize(UNLISTED, { [UNLISTED]: LARGE_IMAGE_BYTES + 1 })).toBe(false);

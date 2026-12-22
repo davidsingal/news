@@ -100,7 +100,7 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 ## Fotos
 
-- Una foto de más de 200 KB, o de peso desconocido, se sirve reducida y en formato AVIF desde la propia web, con 480 o 1080 píxeles de ancho. Las demás se cargan del medio tal cual.
+- Una foto de más de 200 KB (100 KB la que abre cada página), o de peso desconocido, se sirve reducida y en formato AVIF desde la propia web, con 480 o 1080 píxeles de ancho. Las demás se cargan del medio tal cual.
 - El peso se consulta en la lectura programada, sin descargar la foto, y se guarda con las noticias. Las fotos ya medidas no se vuelven a consultar.
 - Solo se reducen las de los servidores de `IMAGE_HOSTS`, en `lib/images.ts`. Si hay fotos grandes de otro servidor, la lectura lo anota en el registro.
 - Si la copia reducida falla, se carga la original. Si esta también falla, queda el nombre de la sección.
