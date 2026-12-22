@@ -130,3 +130,9 @@ Revisadas y descartadas:
 | Cruising World, SAIL, Noonsite | Centradas en Estados Unidos o con un feed poco útil |
 
 Los feeds españoles casi nunca incluyen foto, así que sus noticias salen sin imagen.
+
+## 21. La portada como resumen del día
+
+**2026-12-22.** Sustituye la decisión 13 en la portada; las secciones siguen con 16 noticias. Las 16 destacadas mezclaban temas y dejaban los bloques por sección muy abajo. Ahora hay 5, de secciones distintas, y cada sección tiene su bloque con foto y «Ver todo». Como todas las secciones aparecen en su bloque, ya no se reserva un hueco para cada una entre las destacadas.
+
+El tiempo del fin de semana sube junto a los avisos, porque es información práctica y quedaba escondida en el bloque de Tarragona.

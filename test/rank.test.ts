@@ -147,12 +147,16 @@ describe("pickHighlights", () => {
   const words = ["alfa", "bravo", "charlie", "delta", "eco", "foxtrot", "golf", "hotel", "india", "julieta"];
   const full = SECTIONS.map(({ id }) => words.map((word, i) => article(`${id} ${word} noticia`, 1 - i * 0.05, id)));
 
-  it("returns at most 16, covering every section with 3 at most", () => {
+  it("returns five stories, each from a different section", () => {
     const picked = pickHighlights(full);
-    expect(picked).toHaveLength(16);
-    const counts = Map.groupBy(picked, (a) => a.section);
-    expect(counts.size).toBe(SECTIONS.length);
-    expect(Math.max(...[...counts.values()].map((group) => group.length))).toBeLessThanOrEqual(3);
+    expect(picked).toHaveLength(5);
+    expect(new Set(picked.map((a) => a.section)).size).toBe(5);
+  });
+
+  it("does not favour the sections that come first", () => {
+    const last = full.at(-1)!;
+    const covered = { ...last[0]!, alsoIn: [{ name: "B", url: "" }] };
+    expect(pickHighlights([...full.slice(0, -1), [covered, ...last.slice(1)]])[0]?.title).toBe(covered.title);
   });
 
   it("opens with the story most publishers carry", () => {

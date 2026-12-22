@@ -9,7 +9,7 @@ const LANGUAGES: Record<Exclude<Lang, "es">, string> = { ca: "en catalán", en: 
 
 interface Props {
   article: Article;
-  variant: "lead" | "card" | "row";
+  variant: "lead" | "card" | "feature" | "row";
   showSection?: boolean;
 }
 

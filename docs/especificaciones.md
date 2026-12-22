@@ -10,10 +10,10 @@ Una portada de uso personal que muestre lo importante del día en los temas que 
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Hasta 16 destacadas entre todas las secciones y, debajo, 4 titulares más por sección |
+| `/` | Resumen del día: avisos, tiempo del fin de semana en Tarragona, hasta 5 destacadas y un bloque por sección con 4 noticias y «Ver todo» |
 | `/seccion/<id>` | Hasta 16 noticias de una sección |
 
-Una noticia no se repite dentro de la portada.
+Una noticia no se repite dentro de la portada. Cada bloque abre con la mejor de sus 4 noticias que tenga foto o, si ninguna tiene, con la primera.
 
 ## Secciones
 
@@ -51,7 +51,7 @@ Las fuentes de cada una están en `lib/sections.ts`.
 ## Mar y tiempo en Tarragona
 
 - La página de Tarragona muestra 7 días de oleaje, viento en nudos con rachas, cielo, lluvia y temperatura, y la temperatura del agua. El fin de semana (viernes a domingo) va destacado.
-- La portada resume solo el fin de semana más próximo.
+- La portada resume solo el fin de semana más próximo, bajo los avisos.
 - Son los valores máximos del día en un punto del mar frente al puerto, según Open-Meteo. El estado de la mar usa la escala Douglas.
 - Es orientativo: se enlaza a la predicción costera de AEMET y a Puertos del Estado, que son las fuentes oficiales.
 - Se actualiza como mucho cada hora. Si el servicio falla, el panel no aparece.
@@ -86,7 +86,7 @@ Los avisos de dos ayuntamientos nunca se unen, aunque tengan el mismo titular.
 
 `pnpm rank` muestra la puntuación y los temas de cada noticia en directo. `pnpm rank venturada` lo limita a una sección.
 
-Para las 16 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entra primero una de cada sección; los huecos restantes van a las mejores, con un máximo de 3 por sección.
+Para las 5 destacadas, la puntuación se calcula en relación con la mejor noticia de su sección y vuelve a premiar la cobertura y tener foto. Entran las mejores, con un máximo de una por sección.
 
 ## Actualización y fallos
 
