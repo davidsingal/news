@@ -13,7 +13,7 @@ pnpm measure:stories  # mide cuántas noticias repetidas se detectan
 pnpm check:feeds   # comprueba en vivo todas las fuentes
 ```
 
-Requiere Node 24 o superior. En local no necesita variables de entorno: lee los feeds en directo. En producción, una tarea programada los lee tres veces al día y guarda el resultado en Vercel Blob.
+Requiere Node 24 o superior. En local no necesita variables de entorno: lee los feeds en directo. En producción, una tarea programada los lee dos veces al día y guarda el resultado en Vercel Blob.
 
 Para cambiar secciones, fuentes, pesos o temas, edita `lib/sections.ts`.
 
