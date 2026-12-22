@@ -1,5 +1,6 @@
 import { type ImageSizes, shouldResize } from "./images.ts";
-import { limitPerSource, MAX_SECTION_STORIES, mergeStories, pickHighlights, toArticles } from "./rank.ts";
+import { type Candidate, dropRepeatedAcrossSections, selectCandidates, storyKeys } from "./judgement.ts";
+import { coverageFactor, limitPerSource, MAX_SECTION_STORIES, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
 import { getSnapshot, type Snapshot } from "./snapshot.ts";
 import type { Article, Section } from "./types.ts";
@@ -22,8 +23,9 @@ function markHeavyImages(articles: Article[], sizes?: ImageSizes): Article[] {
   }));
 }
 
-/** Ages count from the refresh, so every page shows the same order until the next one. */
-export function buildSectionNews(section: Section, { refreshedAt, sources, imageSizes }: Snapshot): SectionNews {
+type Unlimited = Omit<SectionNews, "refreshedAt">;
+
+function mergeSection(section: Section, { refreshedAt, sources, judgement }: Snapshot): Unlimited {
   const failedSources: string[] = [];
   const savedSources: string[] = [];
   const articles = section.sources.flatMap((source) => {
@@ -33,20 +35,42 @@ export function buildSectionNews(section: Section, { refreshedAt, sources, image
       return [];
     }
     if (saved.fetchedAt < refreshedAt) savedSources.push(source.name);
-    return toArticles(saved.items, source, section, refreshedAt);
+    return toArticles(saved.items, source, section, refreshedAt, judgement?.kinds);
   });
-  return {
-    section,
-    articles: markHeavyImages(limitPerSource(mergeStories(articles), section.maxPerSource), imageSizes),
-    failedSources,
-    savedSources,
-    refreshedAt,
-  };
+  const keys = judgement ? storyKeys(judgement) : undefined;
+  return { section, articles: mergeStories(articles, keys), failedSources, savedSources };
+}
+
+/**
+ * Ages count from the refresh, so every page shows the same order until the next one.
+ * Sections are built together because a story appears in only one of them.
+ */
+export function buildNews(sections: Section[], snapshot: Snapshot): SectionNews[] {
+  const merged = sections.map((section) => mergeSection(section, snapshot));
+  const articles = dropRepeatedAcrossSections(merged.map((news) => news.articles), coverageFactor);
+  return merged.map((news, index) => ({
+    ...news,
+    articles: markHeavyImages(limitPerSource(articles[index]!, news.section.maxPerSource), snapshot.imageSizes),
+    refreshedAt: snapshot.refreshedAt,
+  }));
 }
 
 export async function getSectionNews(section: Section): Promise<SectionNews> {
-  return buildSectionNews(section, await getSnapshot(section.sources));
+  const snapshot = await getSnapshot(section.sources);
+  // Read live, a snapshot has the sources of this section only, and nothing judged.
+  return buildNews(snapshot.judgement ? SECTIONS : [section], snapshot).find((news) => news.section === section)!;
 }
+
+/** Every item that a page could use, by URL. */
+export function knownItems({ refreshedAt, sources }: Snapshot): Map<string, Article> {
+  const items = SECTIONS.flatMap((section) =>
+    section.sources.flatMap((source) => toArticles(sources[source.url]?.items ?? [], source, section, refreshedAt)),
+  );
+  return new Map(items.map((article) => [article.url, article]));
+}
+
+export const getCandidates = (snapshot: Snapshot): Candidate[] =>
+  selectCandidates(buildNews(SECTIONS, snapshot).map(({ articles }) => articles), snapshot.judgement);
 
 /** Throwing during revalidation makes Next.js keep serving the last good page. */
 export function assertNotEmpty(total: number): void {
@@ -57,7 +81,7 @@ export function assertNotEmpty(total: number): void {
 
 /** The photos that the pages can show, which are the only ones worth measuring. */
 export function shownImages(snapshot: Snapshot): string[] {
-  const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot).articles);
+  const sections = buildNews(SECTIONS, snapshot).map(({ articles }) => articles);
   return [...pickHighlights(sections), ...sections.flatMap((articles) => articles.slice(0, MAX_SECTION_STORIES))].flatMap(
     ({ image }) => image ?? [],
   );
@@ -65,7 +89,7 @@ export function shownImages(snapshot: Snapshot): string[] {
 
 export async function getFrontPage() {
   const snapshot = await getSnapshot(SECTIONS.flatMap(({ sources }) => sources));
-  const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot));
+  const sections = buildNews(SECTIONS, snapshot);
   assertNotEmpty(sections.reduce((total, { articles }) => total + articles.length, 0));
   const highlights = markHeavyImages(pickHighlights(sections.map(({ articles }) => articles)), snapshot.imageSizes);
 

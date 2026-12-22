@@ -84,6 +84,8 @@ export interface Article {
   score: number;
   /** Labels of the topics that changed the score. */
   topics: string[];
+  /** Shared by the items that tell the same story, when it has been judged. */
+  story?: string;
   /** Other publishers covering the same story. */
   alsoIn: SourceLink[];
 }

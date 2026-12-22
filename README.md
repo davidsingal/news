@@ -17,5 +17,7 @@ Requiere Node 24 o superior. En local no necesita variables de entorno: lee los 
 
 Para cambiar secciones, fuentes, pesos o temas, edita `lib/sections.ts`.
 
+La tarea programada de Claude sigue `automation/judge-stories.md` y usa `pnpm stories`. Necesita `EXCHANGE_BLOB_READ_WRITE_TOKEN`, la clave del almacén `news-exchange`, que también debe estar en producción en Vercel. Sin ella, la web funciona solo con reglas.
+
 - [Especificaciones](docs/especificaciones.md): qué hace la web y con qué reglas
 - [Decisiones](docs/decisiones.md): por qué está hecha así

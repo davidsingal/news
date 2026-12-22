@@ -191,3 +191,21 @@ Los titulares siguen abriéndose en otra pestaña. Se revisará más adelante.
 - **Criterio**: el mismo hecho, o su actualización, es una historia. Opinión, cronologías y hechos distintos de un mismo asunto, no.
 
 Las reglas se ajustaron con esas mismas parejas, así que el resultado con otros titulares puede ser peor. Los titulares están en `test/fixtures/stories.ts`.
+
+## 27. Claude une las repetidas y etiqueta, las reglas puntúan
+
+**2026-12-22.** Sustituye en parte la decisión 5 y cambia los horarios de la 23. Una tarea programada de Claude, incluida en el plan Pro, evita pagar una API aparte. A cambio, gasta del límite de uso del plan y depende de una función en vista previa.
+
+Medido con Claude Haiku 5.5 y las mismas parejas de la decisión 26, en tres pasadas:
+
+| | Repetidas detectadas | Uniones erróneas |
+| --- | --- | --- |
+| Reglas | 19 de 35 | 0 |
+| Reglas y Claude | 35 de 35 | 0 |
+
+Esa lista es más fácil que la real, porque son 108 titulares elegidos por tener pareja. Con las 320 candidatas de un día tardó unos 2 minutos y gastó unos 29.000 tokens de salida.
+
+- **Almacén aparte**: Claude lee textos de terceros, así que su clave solo abre `news-exchange`. Vercel valida lo que encuentra allí y descarta lo que no se refiera a noticias del snapshot.
+- **Dos pasos en Vercel**: leer y publicar son tareas distintas para no esperar a Claude ni darle acceso a la web.
+- **Etiquetas, no puntos**: el orden se sigue explicando con `pnpm rank`, y cambiar un factor no obliga a repetir la revisión.
+- **Lo ya revisado se conserva** mientras la noticia siga en el snapshot. Una unión errónea dura, por tanto, lo que dure la noticia.

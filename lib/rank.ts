@@ -1,3 +1,4 @@
+import { type Judgement, kindTopic } from "./judgement.ts";
 import type { Article, RawItem, Section, Source, Topic } from "./types.ts";
 
 const HOUR = 3_600_000;
@@ -14,13 +15,14 @@ export const MAX_HIGHLIGHTS = 5;
 const MAX_HIGHLIGHTS_PER_SECTION = 1;
 
 /** The strongest boost and the strongest penalty apply; several boosts never pile up. */
-function applyTopics(title: string, topics: Topic[] = []) {
-  const matched = topics.filter(({ match }) => match.test(title));
+function applyTopics(title: string, topics: Topic[] = [], kind?: Omit<Topic, "match">) {
+  const matched: Omit<Topic, "match">[] = topics.filter(({ match }) => match.test(title));
+  if (kind) matched.push(kind);
   const factors = matched.map(({ factor }) => factor);
   return { factor: Math.max(1, ...factors) * Math.min(1, ...factors), labels: matched.map(({ label }) => label) };
 }
 
-export function toArticles(items: RawItem[], source: Source, section: Section, now: number): Article[] {
+export function toArticles(items: RawItem[], source: Source, section: Section, now: number, kinds: Judgement["kinds"] = {}): Article[] {
   return items.flatMap((item, position) => {
     const publisher = source.aggregator ? item.publisher : undefined;
     // Google News appends " - Publisher" to every title.
@@ -35,7 +37,7 @@ export function toArticles(items: RawItem[], source: Source, section: Section, n
 
     if (source.onlyKeywords && !section.keywords?.test(`${title} ${item.excerpt ?? ""}`)) return [];
 
-    const topics = applyTopics(title, section.topics);
+    const topics = applyTopics(title, section.topics, kindTopic(kinds[item.url]));
     const freshness = 0.5 ** (Math.max(age, 0) / HOUR / section.halfLifeHours);
     const prominence = Math.max(MIN_PROMINENCE, 1 / (1 + position * 0.04));
     const score = (source.weight ?? 1) * freshness * prominence * topics.factor;
@@ -99,8 +101,8 @@ function sameStory(a: Set<string>, b: Set<string>, common: Set<string> = new Set
   );
 }
 
-/** Groups items about the same story, best first. The best item of each group leads it. */
-export function groupStories(articles: Article[]): Article[][] {
+/** Groups items about the same story, best first. The best item of each group leads it. `keys` are the stories already judged. */
+export function groupStories(articles: Article[], keys: Map<string, string> = new Map()): Article[][] {
   const sorted = articles.toSorted((a, b) => b.score - a.score).map((article) => ({ article, tokens: titleTokens(article.title) }));
   const common = commonWords(sorted.map(({ tokens }) => tokens));
   const groups: { items: Article[]; tokens: Set<string> }[] = [];
@@ -115,21 +117,36 @@ export function groupStories(articles: Article[]): Article[][] {
     if (group) group.items.push(article);
     else groups.push({ items: [article], tokens });
   }
-  return groups.map(({ items }) => items);
+  return joinByKey(groups.map(({ items }) => items), keys);
 }
 
+/** The judged stories add up to what the rules grouped, whichever item leads. Expects the best group first. */
+function joinByKey(groups: Article[][], keys: Map<string, string>): Article[][] {
+  const joined: Article[][] = [];
+  for (const items of groups) {
+    const own = new Set(items.flatMap(({ url }) => keys.get(url) ?? []));
+    const same = joined.filter((other) => other.some(({ url }) => own.has(keys.get(url) ?? "")));
+    if (same.length === 0) joined.push([...items]);
+    else same[0]!.push(...items, ...same.slice(1).flatMap((other) => other.splice(0)));
+  }
+  return joined.filter((items) => items.length > 0);
+}
+
+export const coverageFactor = (otherPublishers: number) => 1 + COVERAGE_BONUS * Math.min(otherPublishers, 3);
+
 /** One article per story: the best one, which links to the other publishers. */
-export function mergeStories(articles: Article[]): Article[] {
-  return groupStories(articles)
+export function mergeStories(articles: Article[], keys: Map<string, string> = new Map()): Article[] {
+  return groupStories(articles, keys)
     .map(([lead, ...others]) => {
-      const merged: Article = { ...lead!, alsoIn: [...lead!.alsoIn] };
+      const story = [lead!, ...others].map(({ url }) => keys.get(url)).find(Boolean);
+      const merged: Article = { ...lead!, story, alsoIn: [...lead!.alsoIn] };
       for (const { source, url, image } of others) {
         const known = merged.source === source || merged.alsoIn.some(({ name }) => name === source);
         if (!known) merged.alsoIn.push({ name: source, url });
         merged.image ??= image;
       }
       // A story several publishers carry matters more.
-      merged.score *= 1 + COVERAGE_BONUS * Math.min(merged.alsoIn.length, 3);
+      merged.score *= coverageFactor(merged.alsoIn.length);
       return merged;
     })
     .sort((a, b) => b.score - a.score);
