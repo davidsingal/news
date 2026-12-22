@@ -70,7 +70,10 @@ export function knownItems({ refreshedAt, sources }: Snapshot): Map<string, Arti
   const items = SECTIONS.flatMap((section) =>
     section.sources.flatMap((source) => toArticles(sources[source.url]?.items ?? [], source, section, refreshedAt)),
   );
-  return new Map(items.map((article) => [article.url, article]));
+  // Two sources can link to the same page: the one with a summary wins, because the texts are checked against it.
+  const known = new Map<string, Article>();
+  for (const item of items) if (!known.has(item.url) || (!known.get(item.url)!.excerpt && item.excerpt)) known.set(item.url, item);
+  return known;
 }
 
 export const getCandidates = (snapshot: Snapshot): Candidate[] =>
