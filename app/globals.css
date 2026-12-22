@@ -78,7 +78,6 @@ h3,
 }
 
 .today,
-.masthead nav,
 .section-label,
 .meta,
 .also,
@@ -122,12 +121,11 @@ h3,
 }
 
 .masthead li a {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  display: block;
   padding-block: 0.4rem;
-  font-size: 0.9375rem;
-  font-weight: 550;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -723,10 +721,15 @@ main {
 
   .masthead ul {
     flex-wrap: nowrap;
+    gap: 1rem;
     justify-content: flex-start;
     overflow-x: auto;
     margin-inline: calc(clamp(1rem, 3vw, 2rem) * -1);
     padding-inline: clamp(1rem, 3vw, 2rem);
     scrollbar-width: none;
+  }
+
+  .masthead li a {
+    font-size: 0.9375rem;
   }
 }

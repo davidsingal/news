@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Newsreader } from "next/font/google";
 import Link from "next/link";
-import { SignalFlag } from "../components/signal-flag.tsx";
 import { Today } from "../components/today.tsx";
 import { formatToday } from "../lib/format.ts";
 import { SECTIONS } from "../lib/sections.ts";
@@ -40,10 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ul>
               {SECTIONS.map(({ id, title }) => (
                 <li key={id}>
-                  <Link href={`/seccion/${id}`}>
-                    <SignalFlag section={id} />
-                    {title}
-                  </Link>
+                  <Link href={`/seccion/${id}`}>{title}</Link>
                 </li>
               ))}
             </ul>

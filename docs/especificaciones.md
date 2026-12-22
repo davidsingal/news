@@ -19,7 +19,7 @@ Cada sección abre con una noticia grande, sigue con 3 tarjetas y termina con un
 
 ## Secciones
 
-Cada sección se identifica con una bandera del Código Internacional de Señales.
+Cada sección se identifica con una bandera del Código Internacional de Señales, que sale junto a su título y en el hueco de las fotos que faltan. El menú principal solo lleva texto.
 
 | Sección | `id` | Bandera | Antigüedad máxima | Prioriza |
 | --- | --- | --- | --- | --- |
