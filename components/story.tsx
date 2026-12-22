@@ -3,35 +3,38 @@ import { getSection } from "../lib/sections.ts";
 import type { Article, Lang } from "../lib/types.ts";
 import { NewsImage } from "./news-image.tsx";
 import { RelativeTime } from "./relative-time.tsx";
-import { SignalFlag } from "./signal-flag.tsx";
 
 const LANGUAGES: Record<Exclude<Lang, "es">, string> = { ca: "en catalán", en: "en inglés" };
 
 interface Props {
   article: Article;
-  variant: "lead" | "card" | "feature" | "row";
+  /** Every variant but "row" has a picture, or the name of the section in its place. */
+  variant: "lead" | "card" | "feature" | "item" | "row";
   showSection?: boolean;
 }
 
 export function Story({ article, variant, showSection }: Props) {
   const { title, url, source, viaGoogleNews, lang, section, publishedAt, excerpt, image, alsoIn } = article;
+  const sectionTitle = getSection(section)?.title;
   const Heading = showSection ? "h2" : "h3";
   return (
     <article className={`story ${variant}`}>
-      {image && variant !== "row" && <NewsImage src={image} eager={variant === "lead"} />}
+      {variant !== "row" && (
+        <div className="picture">
+          <span aria-hidden="true">{sectionTitle}</span>
+          {image && <NewsImage src={image} eager={variant === "lead"} />}
+        </div>
+      )}
       <div className="body">
         {showSection && (
-          <p className="section-label">
-            <SignalFlag section={section} />
-            {getSection(section)?.title}
-          </p>
+          <p className="section-label">{sectionTitle}</p>
         )}
         <Heading lang={lang}>
           <a href={url} target="_blank" rel="noopener noreferrer">
             {title}
           </a>
         </Heading>
-        {excerpt && variant !== "row" && (
+        {excerpt && (
           <p className="excerpt" lang={lang}>
             {excerpt}
           </p>

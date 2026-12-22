@@ -85,12 +85,10 @@ export async function WeekendForecast() {
       <ul>
         {days.map((day) => (
           <li key={day.date}>
-            <strong>{formatDay(day.date)}</strong>
-            <span>
-              {day.sky}, {whole(day.maxTemperature, "°")}
-            </span>
-            <span>
-              {day.seaState && `${day.seaState}, `}viento {whole(day.windKnots, " kn")} {day.windFrom}
+            <strong>{formatDay(day.date)}</strong> {day.sky.toLowerCase()}, {whole(day.maxTemperature, "°")}.{" "}
+            {day.seaState && `${day.seaState}, `}viento{" "}
+            <span className="nowrap">
+              {whole(day.windKnots, " kn")} {day.windFrom}
             </span>
           </li>
         ))}

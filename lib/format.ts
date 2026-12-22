@@ -30,3 +30,17 @@ export function formatPeriod(from: number, to: number): string {
     ? `${first}, de ${formatTime(from)} a ${formatTime(to)}`
     : `del ${first} a las ${formatTime(from)} al ${last} a las ${formatTime(to)}`;
 }
+
+const today = new Intl.DateTimeFormat("es-ES", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: TIME_ZONE,
+});
+
+/** "Martes, 22 de diciembre de 2026" */
+export function formatToday(timestamp: number): string {
+  const label = today.format(timestamp);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
