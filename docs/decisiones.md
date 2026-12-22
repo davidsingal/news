@@ -142,6 +142,6 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 **2026-12-22.** Inspirado en la tipografía, la retícula y la sobriedad de [The Fox Newspaper](https://fox.heronwp.com/newspaper2/), sin copiar su código, sus fuentes ni su composición.
 
 - **Tipografía**: titulares en Archivo condensada y texto en Newsreader. Las dos son libres y están en Google Fonts; Next.js las sirve desde la propia web.
-- **Color**: blanco y negro. Solo tienen color las fotos, los niveles de aviso y las banderas.
-- **Sin foto**: cambia la decisión 7. Antes, una foto que no cargaba desaparecía. La retícula necesita ese hueco, así que ahora lo ocupa la bandera de la sección.
+- **Color**: blanco y negro. Solo tienen color las fotos y los niveles de aviso. Se retiran las banderas náuticas que identificaban cada sección, porque no aportaban información.
+- **Sin foto**: cambia la decisión 7. Antes, una foto que no cargaba desaparecía. La retícula necesita ese hueco, así que ahora lo ocupa el nombre de la sección.
 - **Fecha de la cabecera**: la corrige el navegador, porque la página cacheada puede ser de otro día.

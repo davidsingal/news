@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { PageFooter } from "../components/page-footer.tsx";
 import { WeekendForecast } from "../components/sea-forecast.tsx";
-import { SignalFlag } from "../components/signal-flag.tsx";
 import { Story } from "../components/story.tsx";
 import { WeatherAlerts } from "../components/weather-alerts.tsx";
 import { getFrontPage } from "../lib/news.ts";
@@ -69,10 +68,7 @@ export default async function FrontPage() {
             <section key={section.id} aria-labelledby={section.id}>
               <header>
                 <h2 id={section.id}>
-                  <Link href={`/seccion/${section.id}`}>
-                    <SignalFlag section={section.id} />
-                    {section.title}
-                  </Link>
+                  <Link href={`/seccion/${section.id}`}>{section.title}</Link>
                 </h2>
                 <Link href={`/seccion/${section.id}`} className="see-all">
                   Ver todo<span className="visually-hidden"> en {section.title}</span>

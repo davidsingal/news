@@ -19,18 +19,16 @@ Cada sección abre con una noticia grande, sigue con 3 tarjetas y termina con un
 
 ## Secciones
 
-Cada sección se identifica con una bandera del Código Internacional de Señales, que sale junto a su título y en el hueco de las fotos que faltan. El menú principal solo lleva texto.
-
-| Sección | `id` | Bandera | Antigüedad máxima | Prioriza |
-| --- | --- | --- | --- | --- |
-| Venturada y Sierra Norte | `venturada` | V | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
-| Tarragona | `tarragona` | T | 7 días | Mar, tiempo, puerto y planes en familia |
-| España | `nacional` | N | 2 días | |
-| Internacional | `internacional` | I | 2 días | |
-| Fútbol | `futbol` | F | 2 días | |
-| Náutica | `nautica` | M (mar) | 14 días | Seguridad, amarres, normativa, mantenimiento, Mediterráneo |
-| Tecnología | `tecnologia` | E | 3 días | |
-| Programación | `programacion` | P | 10 días | TypeScript, Node, React, Next.js, Vite, Docker |
+| Sección | `id` | Antigüedad máxima | Prioriza |
+| --- | --- | --- | --- |
+| Venturada y Sierra Norte | `venturada` | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
+| Tarragona | `tarragona` | 7 días | Mar, tiempo, puerto y planes en familia |
+| España | `nacional` | 2 días | |
+| Internacional | `internacional` | 2 días | |
+| Fútbol | `futbol` | 2 días | |
+| Náutica | `nautica` | 14 días | Seguridad, amarres, normativa, mantenimiento, Mediterráneo |
+| Tecnología | `tecnologia` | 3 días | |
+| Programación | `programacion` | 10 días | TypeScript, Node, React, Next.js, Vite, Docker |
 
 Las fuentes de cada una están en `lib/sections.ts`.
 
@@ -40,7 +38,7 @@ Las fuentes de cada una están en `lib/sections.ts`.
 - Si varios medios cubren la misma historia, sale una vez y «También en» enlaza a los demás.
 - Si llega por Google News se indica «vía Google News». El enlace pasa por Google antes de abrir el medio.
 - Se avisa cuando está en catalán o en inglés. No se traduce.
-- Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye. Si no hay foto o no carga, su hueco muestra la bandera de la sección.
+- Se muestra un resumen corto (220 caracteres como máximo) y la foto si el feed los incluye. Si no hay foto o no carga, su hueco muestra el nombre de la sección en grande.
 
 ## Avisos de AEMET
 

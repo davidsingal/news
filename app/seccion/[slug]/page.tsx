@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageFooter } from "../../../components/page-footer.tsx";
 import { SeaForecast } from "../../../components/sea-forecast.tsx";
-import { SignalFlag } from "../../../components/signal-flag.tsx";
 import { Story } from "../../../components/story.tsx";
 import { WeatherAlerts } from "../../../components/weather-alerts.tsx";
 import { assertNotEmpty, getSectionNews } from "../../../lib/news.ts";
@@ -37,10 +36,7 @@ export default async function SectionPage({ params }: Props) {
   return (
     <>
       <header className="section-header">
-        <h1>
-          <SignalFlag section={section.id} />
-          {section.title}
-        </h1>
+        <h1>{section.title}</h1>
         <p>{section.description}</p>
       </header>
       {(section.id === "venturada" || section.id === "tarragona") && <WeatherAlerts only={section.id} />}
