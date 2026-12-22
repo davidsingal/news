@@ -8,8 +8,8 @@ import { assertNotEmpty, getSectionNews } from "../../../lib/news.ts";
 import { MAX_SECTION_STORIES } from "../../../lib/rank.ts";
 import { getSection, SECTIONS } from "../../../lib/sections.ts";
 
-// Keep in sync with FEED_REVALIDATE_SECONDS: Next.js needs a literal here.
-export const revalidate = 900;
+// Safety net: the scheduled refresh already renews every page. The sea forecast shortens it to one hour.
+export const revalidate = 21600;
 export const dynamicParams = false;
 
 const CARDS = 3;
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SectionPage({ params }: Props) {
   const section = getSection((await params).slug);
   if (!section) notFound();
-  const { articles, failedSources, savedSources } = await getSectionNews(section);
+  const { articles, failedSources, savedSources, refreshedAt } = await getSectionNews(section);
   assertNotEmpty(articles.length);
   const [lead, ...rest] = articles.slice(0, MAX_SECTION_STORIES);
   const cards = rest.slice(0, CARDS);
@@ -61,7 +61,7 @@ export default async function SectionPage({ params }: Props) {
           </li>
         ))}
       </ul>
-      <PageFooter failedSources={failedSources} savedSources={savedSources} />
+      <PageFooter failedSources={failedSources} savedSources={savedSources} refreshedAt={refreshedAt} />
     </>
   );
 }

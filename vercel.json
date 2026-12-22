@@ -1,4 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "functions": {
+    "app/api/refresh/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "refresh-news": {
+      "schedule": "45 6,13,19 * * *",
+      "timezone": "Europe/Madrid",
+      "function": "api/refresh"
+    }
+  }
 }

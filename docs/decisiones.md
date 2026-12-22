@@ -12,6 +12,8 @@ Las nuevas se añaden al final. Si una deja de valer, se marca como sustituida e
 
 ## 3. Next.js con páginas cacheadas y sin base de datos
 
+> Sustituida en parte por la decisión 23.
+
 **2026-12-18.** No hay nada que guardar: la portada se deduce de los feeds. Next.js la regenera cada 15 minutos (ISR) y las visitas reciben HTML ya hecho. Se usa el modelo de caché clásico y no Cache Components, porque toda la página caduca a la vez. Habrá que añadir almacenamiento si se quiere historial, favoritos o leídos.
 
 ## 4. «Hasta 10 destacadas» es un límite para toda la portada
@@ -105,6 +107,8 @@ Los avisos no van dentro de la página cacheada, como las noticias, sino que el 
 
 ## 18. Última copia buena de cada fuente
 
+> Sustituida por la decisión 23.
+
 **2026-12-18.** Varias fuentes fallan a ratos desde Vercel y sus noticias desaparecían hasta la siguiente actualización. Se guarda la última respuesta buena en Runtime Cache de Vercel, que se conserva entre despliegues y no obliga a añadir una base de datos.
 
 Es una caché, no un almacén: Vercel puede borrar copias antes de 24 horas, y producción y pruebas no las comparten. Los avisos de AEMET quedan fuera a propósito, porque un aviso antiguo es peor que reconocer que no se ha podido consultar.
@@ -145,3 +149,13 @@ El tiempo del fin de semana sube junto a los avisos, porque es información prá
 - **Color**: blanco y negro. Solo tienen color las fotos y los niveles de aviso. Se retiran las banderas náuticas que identificaban cada sección, porque no aportaban información.
 - **Sin foto**: cambia la decisión 7. Antes, una foto que no cargaba desaparecía. La retícula necesita ese hueco, así que ahora lo ocupa el nombre de la sección.
 - **Fecha de la cabecera**: la corrige el navegador, porque la página cacheada puede ser de otro día.
+
+## 23. Lectura programada tres veces al día y guardada en Vercel Blob
+
+**2026-12-22.** Sustituye las decisiones 3 (en la frecuencia y en no guardar nada) y 18. Regenerar cada 15 minutos era innecesario para una portada que se mira unas pocas veces al día, y cada página leía sus fuentes por separado. Ahora una tarea de Vercel Schedules las lee todas a la vez. A cambio, una noticia puede tardar unas 7 horas en aparecer de día y 11 de noche.
+
+- **Un archivo, no una base de datos**: son unos 0,8 MB que se sobrescriben enteros. Una base de datos tendría sentido para historial, favoritos o leídos.
+- **Noticias sin puntuar**: el ranking se calcula al generar la página, así que cambiar pesos no obliga a releer los feeds.
+- **Tarea privada**: no tiene URL pública ni secreto que guardar.
+- **Red de seguridad**: las páginas se rehacen al recibir visitas cada 6 horas, o cada hora si llevan el tiempo del mar, sin leer los feeds. No es cada hora en todas para no gastar las 10.000 lecturas mensuales del plan gratuito de Blob.
+- **Sin reintentos**: Vercel no repite una lectura fallida; se conserva la anterior hasta la siguiente.

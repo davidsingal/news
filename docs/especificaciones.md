@@ -90,10 +90,13 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 ## Actualización y fallos
 
-- Las páginas se regeneran como mucho cada 15 minutos, cuando alguien las visita. Tras un rato sin visitas, la primera puede mostrar la versión anterior mientras se genera la nueva.
-- Una fuente falla si da error o tarda más de 6 segundos. Entonces se usa su última respuesta buena, guardada hasta 24 horas, y el pie de página lo indica.
-- Si no hay copia guardada, la fuente se omite y el pie también la nombra. La antigüedad máxima de cada sección se aplica igual a las noticias guardadas.
-- Si fallan todas, se sigue sirviendo la última versión buena.
+- Las noticias se leen tres veces al día: a las 6:45, 13:45 y 19:45, hora de Madrid. Vercel puede retrasar cada lectura hasta 15 minutos.
+- El resultado se guarda en un archivo privado de Vercel Blob y las páginas se rehacen a partir de él. Las visitas no consultan los feeds. El pie muestra la hora de la lectura.
+- Una fuente falla si da error o tarda más de 15 segundos. Entonces conserva sus noticias anteriores hasta 48 horas, y el pie de página lo indica.
+- Si no tiene noticias guardadas, la fuente se omite y el pie también la nombra. La antigüedad máxima de cada sección se aplica igual a las noticias guardadas.
+- Si fallan todas, no se guarda nada y sigue la lectura anterior.
+- `vercel schedules invoke refresh-news` lanza una lectura a mano, por ejemplo tras añadir una fuente. Cambiar pesos o temas no la necesita: basta con desplegar.
+- Sin almacén, como en local, se leen los feeds en directo. Las URL de prueba leen el archivo de producción y no pueden cambiarlo, salvo que `SNAPSHOT_PATH` les asigne uno propio.
 
 ## Publicación
 

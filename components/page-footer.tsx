@@ -1,10 +1,16 @@
 import { formatDateTime } from "../lib/format.ts";
 
-export function PageFooter({ failedSources, savedSources }: { failedSources: string[]; savedSources: string[] }) {
+interface Props {
+  failedSources: string[];
+  savedSources: string[];
+  refreshedAt: number;
+}
+
+export function PageFooter({ failedSources, savedSources, refreshedAt }: Props) {
   return (
     <footer className="page-footer">
-      <p>Actualizado el {formatDateTime(Date.now())}. Titulares y fotos pertenecen a cada medio.</p>
-      {savedSources.length > 0 && <p>Con la última copia guardada, porque no responden: {savedSources.join(", ")}.</p>}
+      <p>Noticias actualizadas el {formatDateTime(refreshedAt)}. Titulares y fotos pertenecen a cada medio.</p>
+      {savedSources.length > 0 && <p>Con noticias de una lectura anterior, porque no respondieron: {savedSources.join(", ")}.</p>}
       {failedSources.length > 0 && <p>Sin respuesta en esta actualización: {failedSources.join(", ")}.</p>}
     </footer>
   );
