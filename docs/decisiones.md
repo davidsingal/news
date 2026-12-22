@@ -209,3 +209,7 @@ Esa lista es más fácil que la real, porque son 108 titulares elegidos por tene
 - **Dos pasos en Vercel**: leer y publicar son tareas distintas para no esperar a Claude ni darle acceso a la web.
 - **Etiquetas, no puntos**: el orden se sigue explicando con `pnpm rank`, y cambiar un factor no obliga a repetir la revisión.
 - **Lo ya revisado se conserva** mientras la noticia siga en el snapshot. Una unión errónea dura, por tanto, lo que dure la noticia.
+
+## 28. Dos lecturas al día en lugar de tres
+
+**2026-12-22.** Cambia los horarios de las decisiones 23 y 27. Se quita la lectura del mediodía para gastar menos del plan de Claude y de la cuota mensual de imágenes de Vercel. A cambio, entre las 7:00 y las 20:00 no entran noticias nuevas.

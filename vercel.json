@@ -11,12 +11,12 @@
   },
   "schedules": {
     "refresh-news": {
-      "schedule": "5 6,13,19 * * *",
+      "schedule": "5 6,19 * * *",
       "timezone": "Europe/Madrid",
       "function": "api/refresh"
     },
     "publish-stories": {
-      "schedule": "0 7,14,20 * * *",
+      "schedule": "0 7,20 * * *",
       "timezone": "Europe/Madrid",
       "function": "api/publish"
     }
