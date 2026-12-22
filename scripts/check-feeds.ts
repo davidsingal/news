@@ -1,5 +1,5 @@
 // Checks every configured feed in parallel: `pnpm check:feeds`.
-import { fetchFeed } from "../lib/news.ts";
+import { fetchFeed } from "../lib/feeds.ts";
 import { toArticles } from "../lib/rank.ts";
 import { SECTIONS } from "../lib/sections.ts";
 

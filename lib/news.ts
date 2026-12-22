@@ -1,61 +1,42 @@
-import { fetchHackerNews } from "./hacker-news.ts";
-import { withLastGood } from "./last-good.ts";
-import { parseFeed } from "./parse.ts";
 import { limitPerSource, mergeStories, pickHighlights, toArticles } from "./rank.ts";
 import { SECTIONS } from "./sections.ts";
-import type { Article, RawItem, Section, Source } from "./types.ts";
-
-export const FEED_REVALIDATE_SECONDS = 900;
-const FEED_TIMEOUT_MS = 6_000;
-
-async function request(url: string): Promise<Response> {
-  const response = await fetch(url, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; PersonalNewsReader/1.0)",
-      Accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8",
-    },
-    signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
-    next: { revalidate: FEED_REVALIDATE_SECONDS },
-  } as RequestInit);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response;
-}
-
-export async function fetchFeed(source: Source): Promise<RawItem[]> {
-  if (source.hackerNews) return fetchHackerNews(async (url) => (await request(url)).json());
-  return parseFeed(await (await request(source.url)).text(), source.url);
-}
+import { getSnapshot, type Snapshot } from "./snapshot.ts";
+import type { Article, Section } from "./types.ts";
 
 export interface SectionNews {
   section: Section;
   articles: Article[];
   failedSources: string[];
-  /** Sources that failed but still show the last copy saved. */
+  /** Sources that failed but still show their previous items. */
   savedSources: string[];
+  /** When the sources were read. */
+  refreshedAt: number;
 }
 
-/** A broken source never breaks the page: it is logged and reported in the footer. */
-export async function getSectionNews(section: Section): Promise<SectionNews> {
-  const now = Date.now();
-  const results = await Promise.allSettled(section.sources.map((source) => withLastGood(source, fetchFeed, now)));
+/** Ages count from the refresh, so every page shows the same order until the next one. */
+export function buildSectionNews(section: Section, { refreshedAt, sources }: Snapshot): SectionNews {
   const failedSources: string[] = [];
   const savedSources: string[] = [];
-  const articles = results.flatMap((result, index) => {
-    const source = section.sources[index]!;
-    if (result.status === "fulfilled") {
-      if (result.value.savedAt) savedSources.push(source.name);
-      return toArticles(result.value.items, source, section, now);
+  const articles = section.sources.flatMap((source) => {
+    const saved = sources[source.url];
+    if (!saved) {
+      failedSources.push(source.name);
+      return [];
     }
-    console.error(`[feeds] ${section.id}/${source.name}: ${String(result.reason)}`);
-    failedSources.push(source.name);
-    return [];
+    if (saved.fetchedAt < refreshedAt) savedSources.push(source.name);
+    return toArticles(saved.items, source, section, refreshedAt);
   });
   return {
     section,
     articles: limitPerSource(mergeStories(articles), section.maxPerSource),
     failedSources,
     savedSources,
+    refreshedAt,
   };
+}
+
+export async function getSectionNews(section: Section): Promise<SectionNews> {
+  return buildSectionNews(section, await getSnapshot(section.sources));
 }
 
 /** Throwing during revalidation makes Next.js keep serving the last good page. */
@@ -66,7 +47,8 @@ export function assertNotEmpty(total: number): void {
 }
 
 export async function getFrontPage() {
-  const sections = await Promise.all(SECTIONS.map(getSectionNews));
+  const snapshot = await getSnapshot(SECTIONS.flatMap(({ sources }) => sources));
+  const sections = SECTIONS.map((section) => buildSectionNews(section, snapshot));
   assertNotEmpty(sections.reduce((total, { articles }) => total + articles.length, 0));
   const highlights = pickHighlights(sections.map(({ articles }) => articles));
 
@@ -81,5 +63,6 @@ export async function getFrontPage() {
     sections: rest,
     failedSources: [...new Set(sections.flatMap((s) => s.failedSources))],
     savedSources: [...new Set(sections.flatMap((s) => s.savedSources))],
+    refreshedAt: snapshot.refreshedAt,
   };
 }

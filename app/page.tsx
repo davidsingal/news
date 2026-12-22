@@ -6,8 +6,8 @@ import { WeatherAlerts } from "../components/weather-alerts.tsx";
 import { getFrontPage } from "../lib/news.ts";
 import type { Article } from "../lib/types.ts";
 
-// Keep in sync with FEED_REVALIDATE_SECONDS: Next.js needs a literal here.
-export const revalidate = 900;
+// Safety net: the scheduled refresh already renews every page. The sea forecast shortens it to one hour.
+export const revalidate = 21600;
 
 const STORIES_PER_SECTION = 4;
 
@@ -45,7 +45,7 @@ function Feature({ articles }: { articles: Article[] }) {
 }
 
 export default async function FrontPage() {
-  const { highlights, sections, failedSources, savedSources } = await getFrontPage();
+  const { highlights, sections, failedSources, savedSources, refreshedAt } = await getFrontPage();
   return (
     <>
       <h1 className="visually-hidden">Noticias destacadas</h1>
@@ -79,7 +79,7 @@ export default async function FrontPage() {
             </section>
           ))}
       </div>
-      <PageFooter failedSources={failedSources} savedSources={savedSources} />
+      <PageFooter failedSources={failedSources} savedSources={savedSources} refreshedAt={refreshedAt} />
     </>
   );
 }
