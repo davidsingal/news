@@ -225,3 +225,15 @@ Esa lista es más fácil que la real, porque son 108 titulares elegidos por tene
 - **Comprobar cifras, no significado**: el código detecta una cifra inventada, pero no una frase mal entendida. Por eso el pie lo avisa.
 
 Medido con Claude Haiku 5.5 y las noticias de ese día: 59 textos, 58 y 59 válidos al primer intento con esfuerzo bajo y medio, en 4 y 5 minutos. Esos 59 son el primer día; después solo se escriben los nuevos.
+
+## 30. Lecturas antes de cada visita
+
+**2026-12-24.** Cambia los horarios de la decisión 28. La web se visita entre las 9:00 y las 11:00, entre las 16:00 y las 19:00 y sobre las 22:00. Con la segunda lectura a las 19:05, por la tarde se veía casi lo mismo que por la mañana.
+
+Se midió la hora de publicación de unas 1.200 noticias, contando solo días completos de cada fuente. El 35 % sale entre las 9:00 y las 14:00, y hay tandas a las 5:00, 6:00 y 7:00. Con lecturas a las 8:00, 15:00 y 21:00, cada visita encuentra un 28 %, 43 % y 29 % de las noticias del día.
+
+- **La de la noche, sin Claude**: es un vistazo corto y no gasta plan. A cambio, lo nuevo sale sin traducir ni agrupar hasta la mañana.
+- **Publicar 13 minutos después de Claude**: las dos primeras vueltas con textos tardaron menos de 5 minutos. Si un día no llega a tiempo, esa revisión no se publica.
+- **Más imágenes**: la tercera lectura trae fotos nuevas y gasta más cuota de Vercel. Si se acerca al límite, es la primera que se quita.
+
+La muestra es de pocos días y de la semana de Navidad. ABC, Mundo Deportivo y The Verge quedaron fuera, porque sus feeds guardan menos de un día.
