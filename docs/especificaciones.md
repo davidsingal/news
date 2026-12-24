@@ -114,7 +114,15 @@ Para las 5 destacadas, la puntuación se calcula en relación con la mejor notic
 
 ## Actualización y fallos
 
-- Las noticias se leen dos veces al día: a las 6:05 y 19:05, hora de Madrid. A las 6:27 y 19:27 Claude las revisa y escribe los textos que faltan, y a las 7:00 y 20:00 se publica esa revisión. Vercel puede retrasar cada paso suyo hasta 15 minutos.
+- Las noticias se leen tres veces al día, hora de Madrid. Vercel puede retrasar cada paso suyo hasta 15 minutos.
+
+  | Lectura | Revisión y textos de Claude | Publicación de la revisión |
+  | --- | --- | --- |
+  | 8:05 | 8:27 | 8:40 |
+  | 15:05 | 15:27 | 15:40 |
+  | 21:05 | No | No |
+
+- Tras la lectura de las 21:05, las noticias nuevas salen sin revisar hasta la mañana: con su titular original y quizá repetidas.
 - Si Claude no responde a tiempo, se mantiene lo ya revisado y escrito. Las noticias nuevas se ordenan solo con reglas y muestran su titular original.
 - El resultado se guarda en un archivo privado de Vercel Blob y las páginas se rehacen a partir de él. Las visitas no consultan los feeds. El pie muestra la hora de la lectura.
 - Una fuente falla si da error o tarda más de 15 segundos. Entonces conserva sus noticias anteriores hasta 48 horas, y el pie de página lo indica.
