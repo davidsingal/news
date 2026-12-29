@@ -38,7 +38,7 @@ Leave plain news and events out. Use a label only when it clearly fits:
 - `filler`: greetings, shopping deals, promotional content, clickbait, curiosities without news. Local activities and plans, such as workshops, nativity scenes, storytelling or ice skating, are never filler: leave them out.
 - `offtopic`: does not belong in its section, such as politics in `tecnologia`.
 
-The sections are `venturada` (villages of the north of Madrid), `tarragona`, `nacional` (Spain), `internacional`, `futbol`, `nautica` (sailing), `tecnologia` and `programacion` (software development).
+The sections are `venturada` (villages of the north of Madrid), `tarragona`, `nacional` (Spain), `internacional`, `futbol`, `nautica` (sailing), `ciencia` (science, space, health research and nature), `tecnologia` and `programacion` (software development).
 
 ## Texts
 

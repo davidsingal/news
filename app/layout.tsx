@@ -13,7 +13,7 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 export const metadata: Metadata = {
   metadataBase: new URL("https://news.davidsingal.com"),
   title: { default: "Noticias de hoy", template: "%s · Noticias" },
-  description: "Venturada, Tarragona, España, el mundo, fútbol, náutica, tecnología y programación.",
+  description: "Venturada, Tarragona, España, el mundo, fútbol, náutica, ciencia, tecnología y programación.",
   robots: { index: false, follow: false },
 };
 

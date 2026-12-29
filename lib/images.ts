@@ -16,6 +16,7 @@ export const IMAGE_HOSTS = [
   "imagenes.diaridetarragona.com",
   "imagenes.elpais.com",
   "imagenes2.mundodeportivo.com",
+  "images.theconversation.com",
   "img.asmedia.epimg.net",
   "keyassets.timeincuk.net",
   "platform.theverge.com",

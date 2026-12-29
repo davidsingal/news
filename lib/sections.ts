@@ -38,7 +38,7 @@ const LIVE: Topic = { label: "directos", match: words("en directo|última hora|e
 export const SECTIONS: Section[] = [
   {
     id: "venturada",
-    title: "Venturada y Sierra Norte",
+    title: "Venturada",
     description: "Los pueblos de la A-1, de San Agustín del Guadalix a Buitrago del Lozoya",
     halfLifeHours: 60,
     maxAgeHours: 24 * 21,
@@ -282,9 +282,31 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
+    id: "ciencia",
+    title: "Ciencia",
+    description: "Espacio, salud, naturaleza e investigación",
+    halfLifeHours: 48,
+    maxAgeHours: 24 * 7,
+    topics: [
+      { label: "opinión", match: words("opinión|editorial|columna|podcast"), factor: 0.6 },
+      { label: "curiosidades", match: words("curiosidades|mejores fotos|mejores imágenes|selección anual|guinness|quiz"), factor: 0.4 },
+    ],
+    sources: [
+      { name: "El País", url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada" },
+      { name: "El Mundo", url: "https://e00-elmundo.uecdn.es/elmundo/rss/ciencia.xml" },
+      { name: "ABC", url: "https://www.abc.es/rss/2.0/ciencia/" },
+      { name: "La Vanguardia", url: "https://www.lavanguardia.com/rss/ciencia.xml" },
+      { name: "elDiario.es", url: "https://www.eldiario.es/rss/ciencia/" },
+      { name: "Agencia SINC", url: "https://www.agenciasinc.es/feed/Noticias", weight: 1.1 },
+      { name: "The Conversation", url: "https://theconversation.com/es/ciencia/articles.atom", weight: 0.8 },
+      { name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/science", lang: "en", weight: 0.9 },
+      { name: "Quanta Magazine", url: "https://www.quantamagazine.org/feed/", lang: "en" },
+    ],
+  },
+  {
     id: "tecnologia",
     title: "Tecnología",
-    description: "Producto, ciencia e industria",
+    description: "Producto e industria",
     halfLifeHours: 18,
     maxAgeHours: 72,
     topics: [

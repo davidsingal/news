@@ -25,12 +25,13 @@ Una dirección que no existe muestra una página 404 en español.
 
 | Sección | `id` | Antigüedad máxima | Prioriza |
 | --- | --- | --- | --- |
-| Venturada y Sierra Norte | `venturada` | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
+| Venturada | `venturada` | 21 días | Venturada y los pueblos de la A-1, de San Agustín del Guadalix a Buitrago |
 | Tarragona | `tarragona` | 7 días | Mar, tiempo, puerto y planes en familia |
 | España | `nacional` | 2 días | |
 | Internacional | `internacional` | 2 días | |
 | Fútbol | `futbol` | 2 días | |
 | Náutica | `nautica` | 14 días | Seguridad, amarres, normativa, mantenimiento, Mediterráneo |
+| Ciencia | `ciencia` | 7 días | |
 | Tecnología | `tecnologia` | 3 días | |
 | Programación | `programacion` | 10 días | TypeScript, Node, React, Next.js, Vite, Docker |
 
@@ -91,12 +92,13 @@ peso de la fuente × frescura × posición × temas × cobertura
 
 | Sección | Sube | Baja |
 | --- | --- | --- |
-| Venturada y Sierra Norte | Servicios y sucesos ×1,6 · Venturada ×1,5 · Niños pequeños ×1,5 | Agenda ×0,7 · Otras edades ×0,6 · Trámites ×0,4 · Felicitaciones ×0,2 |
+| Venturada | Servicios y sucesos ×1,6 · Venturada ×1,5 · Niños pequeños ×1,5 | Agenda ×0,7 · Otras edades ×0,6 · Trámites ×0,4 · Felicitaciones ×0,2 |
 | Tarragona | Guía del fin de semana ×4 · Mar y tiempo ×2 · Niños pequeños ×2 · Puerto y barco ×1,7 · Planes en familia ×1,6 · Moverse y servicios ×1,3 | Otras edades ×0,6 · Política y empresa ×0,5 · Felicitaciones ×0,2 |
 | España | | Opinión ×0,6 · Directos ×0,4 · Deporte ×0,2 |
 | Internacional | | Famosos y virales ×0,4 · Directos ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
 | Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Velero pequeño ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 · Motor y grandes yates ×0,4 |
+| Ciencia | | Opinión ×0,6 · Curiosidades ×0,4 |
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 

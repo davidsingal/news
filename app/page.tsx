@@ -74,7 +74,7 @@ export default async function FrontPage() {
                   Ver todo<span className="visually-hidden"> en {section.title}</span>
                 </Link>
               </header>
-              {/* Two layouts take turns, so that eight sections in a row do not look the same. */}
+              {/* Two layouts take turns, so that the sections in a row do not look the same. */}
               {index % 2 === 0 ? <Columns articles={articles} /> : <Feature articles={articles} />}
             </section>
           ))}
