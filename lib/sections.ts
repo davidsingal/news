@@ -38,7 +38,7 @@ const LIVE: Topic = { label: "directos", match: words("en directo|última hora|e
 export const SECTIONS: Section[] = [
   {
     id: "venturada",
-    title: "Venturada y Sierra Norte",
+    title: "Venturada",
     description: "Los pueblos de la A-1, de San Agustín del Guadalix a Buitrago del Lozoya",
     halfLifeHours: 60,
     maxAgeHours: 24 * 21,
