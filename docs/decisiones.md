@@ -237,3 +237,16 @@ Se midió la hora de publicación de unas 1.200 noticias, contando solo días co
 - **Más imágenes**: la tercera lectura trae fotos nuevas y gasta más cuota de Vercel. Si se acerca al límite, es la primera que se quita.
 
 La muestra es de pocos días y de la semana de Navidad. ABC, Mundo Deportivo y The Verge quedaron fuera, porque sus feeds guardan menos de un día.
+
+## 31. Sección de Ciencia
+
+**2026-12-29.** Tiene sección propia, separada de Tecnología. Se publica menos que en otros temas, así que las noticias duran 7 días y pierden valor despacio.
+
+Combina prensa general, Agencia SINC y The Conversation, más Ars Technica y Quanta Magazine en inglés. Fuentes descartadas:
+
+| Fuente | Motivo |
+| --- | --- |
+| BBC Science & Environment | Casi todo eran temporales e inundaciones |
+| Nature | Mezcla noticias con artículos académicos, sin resumen ni foto |
+| Science | El feed llega vacío |
+| New Scientist | Rechaza la lectura automática (HTTP 406) |

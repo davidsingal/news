@@ -31,6 +31,7 @@ Una dirección que no existe muestra una página 404 en español.
 | Internacional | `internacional` | 2 días | |
 | Fútbol | `futbol` | 2 días | |
 | Náutica | `nautica` | 14 días | Seguridad, amarres, normativa, mantenimiento, Mediterráneo |
+| Ciencia | `ciencia` | 7 días | |
 | Tecnología | `tecnologia` | 3 días | |
 | Programación | `programacion` | 10 días | TypeScript, Node, React, Next.js, Vite, Docker |
 
@@ -97,6 +98,7 @@ peso de la fuente × frescura × posición × temas × cobertura
 | Internacional | | Famosos y virales ×0,4 · Directos ×0,4 |
 | Fútbol | | Directos y relleno ×0,4 |
 | Náutica | Seguridad y avisos ×1,6 · Normativa y amarres ×1,5 · Mantenimiento y maniobra ×1,4 · Mediterráneo ×1,4 · Velero pequeño ×1,4 · Crucero en familia ×1,4 | Sector ×0,6 · Regatas ×0,5 · Motor y grandes yates ×0,4 |
+| Ciencia | | Opinión ×0,6 · Curiosidades ×0,4 |
 | Tecnología | | Juegos ×0,6 · Compras ×0,3 |
 | Programación | Tu stack ×1,6 · Desarrollo ×1,3 | Eventos ×0,4 |
 

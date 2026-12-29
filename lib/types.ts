@@ -5,6 +5,7 @@ export type SectionId =
   | "internacional"
   | "futbol"
   | "nautica"
+  | "ciencia"
   | "tecnologia"
   | "programacion";
 
